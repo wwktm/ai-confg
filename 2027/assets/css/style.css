@@ -1238,6 +1238,34 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
   transition: opacity 160ms var(--ease);
 }
 .speaker__open.speaker-cursor-cta.is-visible { opacity: 1; }
+/* chip that names the talk instead of a generic call to action */
+.speaker__open.speaker-cursor-cta--talk {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .3rem;
+  max-width: 280px;
+  padding: .6rem .8rem .65rem;
+  border-color: rgba(193,255,76,.55);
+  background: rgba(6,9,16,.94);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  white-space: normal;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.speaker-cursor-cta__k {
+  font-family: var(--pixel);
+  font-size: .55rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.speaker-cursor-cta__t {
+  font-family: var(--body);
+  font-size: .86rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
 @media (prefers-reduced-motion: reduce) {
   .speaker__open.speaker-cursor-cta { transition: none; }
 }
