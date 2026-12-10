@@ -135,9 +135,9 @@
         </a>
         <div>
           <label for="pk-share-text">Your post · edit it if you like</label>
-          <textarea id="pk-share-text">AI Conf Asia 2027 is coming to Kathmandu, Jan 8–10 🏔️ Speakers from Joplin, Yango, Twilio, Cohere, CreoWis and Kathmandu University, plus a community dinner and a hike. Last year sold out 10 days early.
+          <textarea id="pk-share-text">AI Conf Asia 2027 is a three-day gathering for the people building with AI, held in Kathmandu, Nepal, on January 8–10, 2027. Practitioners from across Asia and beyond share how they build, ship and scale AI, followed by a community hike in the hills above Kathmandu.
 
-Tickets from NPR 6,000: https://aiconf.asia/2027/
+Tickets: https://aiconf.asia/2027/
 
 #AIConfAsia</textarea>
           <div class="pk-share">
@@ -148,7 +148,7 @@ Tickets from NPR 6,000: https://aiconf.asia/2027/
             <a class="pk-btn" href="../assets/press/aiconf-2027-flyer.jpg" download="ai-conf-asia-2027-flyer.jpg">Download flyer</a>
           </div>
           <p class="pk-share-msg" role="status" aria-live="polite"></p>
-          <small>LinkedIn and X open with your post filled in and show a preview card for the link. To post the flyer itself, download it and attach it. Instagram can&rsquo;t take text from a link, so we copy your caption and download the flyer for you.</small>
+          <small>LinkedIn and X open with your post filled in and show a preview card for the link. X allows 280 characters, so a long post is shortened there. To post the flyer itself, download it and attach it. Instagram can&rsquo;t take text from a link, so we copy your caption and download the flyer for you.</small>
         </div>
       </div>
     </section>
@@ -329,8 +329,22 @@ Last year&rsquo;s edition brought together 450+ people from 100+ companies and s
         this.href = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text());
       });
       document.querySelector('[data-share="x"]').addEventListener('click', function () {
-        this.href = 'https://x.com/intent/post?text=' + encodeURIComponent(text());
+        this.href = 'https://x.com/intent/post?text=' + encodeURIComponent(fitX(text()));
       });
+
+      /* X allows 280 characters (links count as 23): drop sentences from the end of the first paragraph until it fits */
+      function xLength(t) {
+        return t.replace(/https?:\/\/\S+/g, 'x'.repeat(23)).replace(/\p{Extended_Pictographic}/gu, 'xx').length;
+      }
+      function fitX(t) {
+        var parts = t.split(/\n\s*\n/);
+        var sentences = parts[0].match(/[^.!?]+[.!?]+(\s+|$)/g) || [parts[0]];
+        while (xLength(parts.join('\n\n')) > 280 && sentences.length > 1) {
+          sentences.pop();
+          parts[0] = sentences.join('').trim();
+        }
+        return parts.join('\n\n');
+      }
 
       /* Fetch the flyer up front: the share sheet must open within the click, with no wait */
       if (navigator.canShare) {
