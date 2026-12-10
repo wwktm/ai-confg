@@ -89,6 +89,21 @@
     .pk-asset a { font: 500 .8rem var(--body); color: var(--cyan); text-decoration: none; white-space: nowrap; }
     .pk-asset a:hover { text-decoration: underline; }
 
+    .pk-flyer { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: clamp(20px, 4vw, 48px); align-items: start; }
+    @media (max-width: 760px) { .pk-flyer { grid-template-columns: 1fr; } }
+    .pk-flyer > a { display: block; overflow: hidden; border-radius: 14px; border: 1px solid var(--line-soft); }
+    .pk-flyer > a img { display: block; width: 100%; height: auto; }
+    .pk-flyer label { display: block; font-family: var(--pixel); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+    .pk-flyer textarea { width: 100%; min-height: 230px; resize: vertical; padding: 16px 18px; font: 400 1rem/1.6 var(--body); color: var(--text); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 12px; }
+    .pk-flyer textarea:focus { outline: none; border-color: var(--cyan); }
+    .pk-share { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .pk-share .pk-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: .9rem; text-decoration: none; }
+    .pk-share .pk-btn svg { width: 16px; height: 16px; fill: currentColor; }
+    .pk-share .pk-btn--main { background: var(--lime); border-color: var(--lime); color: #060910; font-weight: 600; }
+    .pk-share .pk-btn--main:hover { color: #060910; filter: brightness(1.08); }
+    .pk-share-msg { min-height: 1.5em; margin-top: 12px; color: var(--green); font-size: .9rem; }
+    .pk-flyer small { display: block; margin-top: 8px; color: var(--text-subtle); font-size: .85rem; line-height: 1.5; }
+
     .pk-contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .pk-contact .pk-fact a { color: var(--cyan); }
 
@@ -111,6 +126,33 @@
     </header>
 
     <!-- Key facts -->
+    <section class="pk-sec" aria-labelledby="pk-flyer">
+      <p class="pk-kicker">Spread the word</p>
+      <h2 id="pk-flyer">Share the flyer</h2>
+      <div class="pk-flyer">
+        <a href="../assets/press/aiconf-2027-flyer.jpg" download="ai-conf-asia-2027-flyer.jpg" title="Download the flyer">
+          <img src="../assets/press/aiconf-2027-flyer.webp" alt="AI Conf Asia 2027 flyer: Jan 8–10, 2027 at The Soaltee Kathmandu, with speakers Laurent Cozic, Anastasiia Bykova, Michelle Duke, Tapas Adhikary, Ashaya Sharma and Rupak Raj Ghimire. Tickets NPR 6,000 at aiconf.asia." width="893" height="1688" loading="lazy">
+        </a>
+        <div>
+          <label for="pk-share-text">Your post · edit it if you like</label>
+          <textarea id="pk-share-text">AI Conf Asia 2027 is coming to Kathmandu, Jan 8–10 🏔️ Speakers from Joplin, Yango, Twilio, Cohere, CreoWis and Kathmandu University, plus a community dinner and a hike. Last year sold out 10 days early.
+
+Tickets from NPR 6,000: https://aiconf.asia/2027/
+
+#AIConfAsia</textarea>
+          <div class="pk-share">
+            <button class="pk-btn pk-btn--main" type="button" data-share="native" hidden>Share flyer…</button>
+            <a class="pk-btn" href="#" data-share="linkedin" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+            <a class="pk-btn" href="#" data-share="x" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.63 7.58H.48l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.48 3.24H4.3l13.31 17.41z"/></svg>X</a>
+            <button class="pk-btn" type="button" data-share="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>Instagram</button>
+            <a class="pk-btn" href="../assets/press/aiconf-2027-flyer.jpg" download="ai-conf-asia-2027-flyer.jpg">Download flyer</a>
+          </div>
+          <p class="pk-share-msg" role="status" aria-live="polite"></p>
+          <small>LinkedIn and X open with your post filled in and show a preview card for the link. To post the flyer itself, download it and attach it. Instagram can&rsquo;t take text from a link, so we copy your caption and download the flyer for you.</small>
+        </div>
+      </div>
+    </section>
+
     <section class="pk-sec" aria-labelledby="pk-facts">
       <p class="pk-kicker">At a glance</p>
       <h2 id="pk-facts">Key facts</h2>
@@ -267,6 +309,64 @@ Last year&rsquo;s edition brought together 450+ people from 100+ companies and s
         });
       });
     });
+
+    /* ---- Flyer sharing: X and LinkedIn take the post text in the URL; Instagram gets the file plus a copied caption ---- */
+    (function () {
+      var FLYER = '../assets/press/aiconf-2027-flyer.jpg';
+      var box = document.getElementById('pk-share-text');
+      var msg = document.querySelector('.pk-share-msg');
+      var text = function () { return box.value.trim(); };
+      var say = function (t) { msg.textContent = t; };
+      var flyerFile = null;
+
+      function saveFlyer() {
+        var a = document.createElement('a');
+        a.href = FLYER; a.download = 'ai-conf-asia-2027-flyer.jpg';
+        document.body.appendChild(a); a.click(); a.remove();
+      }
+
+      document.querySelector('[data-share="linkedin"]').addEventListener('click', function () {
+        this.href = 'https://www.linkedin.com/feed/?shareActive=true&text=' + encodeURIComponent(text());
+      });
+      document.querySelector('[data-share="x"]').addEventListener('click', function () {
+        this.href = 'https://x.com/intent/post?text=' + encodeURIComponent(text());
+      });
+
+      /* Fetch the flyer up front: the share sheet must open within the click, with no wait */
+      if (navigator.canShare) {
+        fetch(FLYER).then(function (r) { return r.blob(); }).then(function (blob) {
+          var file = new File([blob], 'ai-conf-asia-2027-flyer.jpg', { type: 'image/jpeg' });
+          if (navigator.canShare({ files: [file] })) {
+            flyerFile = file;
+            document.querySelector('[data-share="native"]').hidden = false;
+          }
+        }).catch(function () {});
+      }
+
+      function shareFile() {
+        return navigator.share({ files: [flyerFile], text: text() });
+      }
+
+      document.querySelector('[data-share="native"]').addEventListener('click', function () {
+        shareFile().catch(function () {});
+      });
+
+      document.querySelector('[data-share="instagram"]').addEventListener('click', function () {
+        var copied = navigator.clipboard ? navigator.clipboard.writeText(text()) : Promise.reject();
+        if (flyerFile) {
+          /* Phones: open the share sheet with the image, then pick Instagram */
+          shareFile().catch(function () {});
+          copied.then(function () { say('Caption copied. Pick Instagram in the share sheet and paste it in.'); }, function () {});
+          return;
+        }
+        saveFlyer();
+        copied.then(function () {
+          say('Flyer downloaded and caption copied. Paste the caption into your Instagram post.');
+        }, function () {
+          say('Flyer downloaded. Copy the text above for your caption.');
+        });
+      });
+    }());
   </script>
 </body>
 </html>
