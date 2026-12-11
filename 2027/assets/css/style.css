@@ -1839,6 +1839,48 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 }
 
 /* --------------------------------------------------------------------------
+   11D. VENUE
+   -------------------------------------------------------------------------- */
+.venue { background: #070910; }
+main > .section.venue { padding-top: clamp(56px, 6vw, 88px); }
+.venue__grid { display: grid; gap: 2.5rem; align-items: center; }
+.venue__media { aspect-ratio: 16 / 9; margin: 0; }
+.venue__body h2 { margin-top: 1rem; }
+.venue__brand {
+  margin-top: .6rem;
+  color: var(--lime);
+  font-family: var(--pixel);
+  font-size: .8125rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.venue__body .lede { margin-top: 1.25rem; max-width: 34rem; }
+.venue__facts {
+  display: grid;
+  margin: 1.75rem 0 2rem;
+  border-top: 1px solid rgba(255,255,255,.15);
+}
+.venue__facts > div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 1rem;
+  padding-block: .9rem;
+  border-bottom: 1px solid rgba(255,255,255,.15);
+}
+.venue__facts dt {
+  color: var(--text-subtle);
+  font-family: var(--pixel);
+  font-size: .6875rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1.6;
+}
+.venue__facts dd { font-weight: 500; }
+@media (min-width: 960px) {
+  .venue__grid { grid-template-columns: 1.25fr 1fr; gap: clamp(3rem, 5vw, 5rem); }
+}
+
+/* --------------------------------------------------------------------------
    12. TICKETS
    -------------------------------------------------------------------------- */
 .tickets { background: var(--bg-raise); }
