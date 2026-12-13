@@ -40,15 +40,29 @@
     .tm-hero h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1; font-size: clamp(2.4rem, 6vw, 4.6rem); margin: 14px 0 18px; }
     .tm-hero h1 em { font-style: normal; color: var(--lime); }
     .tm-hero p { max-width: 620px; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6; color: var(--text-muted); }
-    .tm-hero figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-soft); }
-    .tm-hero figure img { display: block; width: 100%; height: auto; }
+    .tm-hero figure { margin: 0; aspect-ratio: 16 / 9; }
 
-    .tm-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-    .tm-btn { display: inline-flex; align-items: center; gap: 8px; font: 500 .95rem var(--body); color: var(--text); background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 999px; padding: 12px 22px; text-decoration: none; cursor: pointer; }
-    .tm-btn:hover { border-color: var(--cyan); color: var(--cyan); }
-    .tm-btn--main { background: var(--lime); border-color: var(--lime); color: #060910; font-weight: 600; }
-    .tm-btn--main:hover { color: #060910; filter: brightness(1.08); }
-    .tm-btn.is-done { border-color: var(--green); color: var(--green); }
+    .tm-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+    .tm-photos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-bottom: 26px; }
+    .tm-photos figure { margin: 0; aspect-ratio: 3 / 2; grid-column: span 2; }
+    .tm-photos figure:nth-child(n+4) { grid-column: span 3; }
+    @media (max-width: 860px) { .tm-photos { grid-template-columns: 1fr; } .tm-photos figure, .tm-photos figure:nth-child(n+4) { grid-column: auto; } }
+
+    .tm-wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    @media (max-width: 960px) { .tm-wall { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .tm-wall { grid-template-columns: repeat(2, 1fr); } }
+    .tm-logo { display: grid; place-items: center; height: 112px; padding: 20px 24px; }
+    .tm-logo img { display: block; max-width: 100%; max-height: 42px; width: auto; height: auto; }
+    .tm-logo img.is-md { max-height: 56px; }
+    .tm-logo img.is-xl { max-height: 96px; margin-block: -20px; }
+    .tm-logo img.is-white { filter: brightness(0) invert(1); }
+    .tm-logo img.is-invert { filter: invert(1) hue-rotate(180deg); }
+    .tm-logo b { font-family: var(--display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; text-align: center; }
+    .tm-join { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 20px 24px; background: var(--hero-b); border-radius: 14px; }
+    @media (max-width: 640px) { .tm-join { flex-direction: column; align-items: flex-start; } }
+    .tm-join p { font-family: var(--display); font-weight: 700; font-size: 1.15rem; line-height: 1.3; }
+    .tm-join p small { display: block; margin-top: 4px; font-family: var(--body); font-weight: 400; font-size: .9rem; color: rgba(255,255,255,.8); }
 
     .tm-sec { padding-top: clamp(44px, 6vw, 72px); }
     .tm-sec > h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 8px 0 22px; }
@@ -88,7 +102,6 @@
     .tm-pitch { padding: 22px 24px; }
     .tm-pitch header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
     .tm-pitch h3 { font-family: var(--pixel); font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); }
-    .tm-pitch .tm-btn { padding: 6px 14px; font-size: .8rem; }
     .tm-pitch .tm-text { line-height: 1.65; color: rgba(255,255,255,.86); white-space: pre-line; }
 
     .tm-faq { display: grid; gap: 10px; max-width: 860px; }
@@ -110,6 +123,22 @@
   </style>
 </head>
 <body>
+
+  <!-- Pixel icon sprite, same as the home page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="px-arrow" viewBox="0 0 7 9">
+      <g fill="currentColor" shape-rendering="crispEdges">
+        <rect x="1" y="1" width="2" height="1"/>
+        <rect x="2" y="2" width="2" height="1"/>
+        <rect x="3" y="3" width="2" height="1"/>
+        <rect x="4" y="4" width="1" height="1"/>
+        <rect x="3" y="5" width="2" height="1"/>
+        <rect x="2" y="6" width="2" height="1"/>
+        <rect x="1" y="7" width="2" height="1"/>
+      </g>
+    </symbol>
+  </svg>
+
   <div class="shell tm">
 
     <div class="tm-top">
@@ -123,14 +152,46 @@
         <h1>Bring your <em>team</em> to AI Conf Asia</h1>
         <p>A day of talks from people who build and ship AI, 500+ builders from across Asia in one room, and a hike in the hills above Kathmandu. Come as a team, learn the same things on the same day, and go back to work with a shared plan.</p>
         <div class="tm-cta">
-          <a class="tm-btn tm-btn--main" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener">Buy team tickets ↗</a>
-          <a class="tm-btn" href="#pitch">Pitch it to your manager</a>
+          <a class="btn btn--lime" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener noreferrer">
+            <span class="btn__text">Buy Team Tickets</span>
+            <span class="btn__tab" aria-hidden="true"><svg class="px-icon" viewBox="0 0 7 9"><use href="#px-arrow"/></svg></span>
+          </a>
+          <a class="btn btn--ghost" href="#pitch">
+            <span class="btn__text">Pitch It to Your Manager</span>
+            <span class="btn__tab" aria-hidden="true"><svg class="px-icon" viewBox="0 0 7 9"><use href="#px-arrow"/></svg></span>
+          </a>
         </div>
       </div>
-      <figure>
+      <figure class="media-frame mask-1">
         <img src="../assets/img/recap-2026.webp" alt="AI Conf Asia 2026 attendees in front of the LED wall" width="1280" height="720">
       </figure>
     </header>
+
+    <section class="tm-sec" aria-labelledby="tm-attending">
+      <p class="tm-kicker">Already coming</p>
+      <h2 id="tm-attending">Companies attending AI Conf Asia 2027</h2>
+      <div class="tm-wall">
+        <div class="tm-logo notch-box"><img src="../assets/sponsors/arbyte.svg" alt="Arbyte" loading="lazy"></div>
+        <div class="tm-logo notch-box"><img src="../assets/sponsors/designerduo.webp" alt="Designer Duo" loading="lazy"></div>
+        <div class="tm-logo notch-box"><img src="../assets/sponsors/guardsix.svg" alt="Guardsix" loading="lazy"></div>
+        <div class="tm-logo notch-box"><img src="../assets/sponsors/proshore.svg" alt="Proshore" loading="lazy"></div>
+        <div class="tm-logo notch-box"><img class="is-md" src="../assets/sponsors/bajra.png" alt="Bajra Technologies" loading="lazy"></div>
+        <div class="tm-logo notch-box"><b>Digital Product Labs</b></div>
+        <div class="tm-logo notch-box"><img class="is-invert" src="../assets/sponsors/jankaritech.svg" alt="JankariTech" loading="lazy"></div>
+        <div class="tm-logo notch-box"><img class="is-invert" src="../assets/sponsors/sourcecode.png" alt="Source Code" loading="lazy"></div>
+        <div class="tm-logo notch-box"><img src="../assets/sponsors/gurkha-technology.svg" alt="Gurkha Technology" loading="lazy"></div>
+        <div class="tm-logo notch-box"><img class="is-md" src="../assets/sponsors/enpho.png" alt="ENPHO" loading="lazy"></div>
+        <div class="tm-logo notch-box"><img class="is-white" src="../assets/sponsors/plantura.svg" alt="Plantura" loading="lazy"></div>
+        <div class="tm-logo notch-box"><img class="is-xl" src="../assets/sponsors/himalogic.svg" alt="Himalogic" loading="lazy"></div>
+        <div class="tm-join">
+          <p>Your company here<small>Buy tickets for your team to add your company to this list.</small></p>
+          <a class="btn btn--lime btn--sm" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener noreferrer">
+            <span class="btn__text">Buy Tickets</span>
+            <span class="btn__tab" aria-hidden="true"><svg class="px-icon" viewBox="0 0 7 9"><use href="#px-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <section class="tm-sec" aria-labelledby="tm-why">
       <p class="tm-kicker">Why come together</p>
@@ -173,7 +234,10 @@
           <h2 id="tm-supporter">Teams of 10 become supporters</h2>
           <p>When your company buys 10 or more tickets, we add your logo to the supporters on aiconf.asia, next to the companies that make AI Conf Asia happen. Send us your logo after you buy.</p>
           <div class="tm-cta">
-            <a class="tm-btn tm-btn--main" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener">Buy 10 tickets ↗</a>
+            <a class="btn btn--lime" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener noreferrer">
+              <span class="btn__text">Buy 10 Tickets</span>
+              <span class="btn__tab" aria-hidden="true"><svg class="px-icon" viewBox="0 0 7 9"><use href="#px-arrow"/></svg></span>
+            </a>
           </div>
         </div>
         <div class="tm-logos" aria-label="Current supporters">
@@ -188,6 +252,13 @@
     <section class="tm-sec" aria-labelledby="tm-came">
       <p class="tm-kicker">They came in 2026</p>
       <h2 id="tm-came">People from 100+ companies were there last year</h2>
+      <div class="tm-photos">
+        <figure class="media-frame mask-1"><img src="../assets/img/teams/team-2026-1.webp" alt="A team of twelve attendees with AI Conf lanyards in front of the AI Conf name wall, 2026" width="1280" height="853" loading="lazy" decoding="async"></figure>
+        <figure class="media-frame mask-2"><img src="../assets/img/teams/team-2026-2.webp" alt="A team holding AI Conf tote bags in front of the AI Conf name wall, 2026" width="1280" height="853" loading="lazy" decoding="async"></figure>
+        <figure class="media-frame mask-3"><img src="../assets/img/teams/team-2026-3.webp" alt="A team of fourteen attendees in front of the AI Conf name wall, 2026" width="1280" height="853" loading="lazy" decoding="async"></figure>
+        <figure class="media-frame mask-4"><img src="../assets/img/teams/team-2026-4.webp" alt="Attendees in the audience sharing a phone between talks at AI Conf Asia 2026" width="1280" height="853" loading="lazy" decoding="async"></figure>
+        <figure class="media-frame mask-5"><img src="../assets/img/teams/team-2026-5.webp" alt="Attendees seated around a table in the hall at AI Conf Asia 2026" width="1280" height="853" loading="lazy" decoding="async"></figure>
+      </div>
       <ul class="tm-companies">
         <li>Abacus Insights</li><li>Act3 AI</li><li>Arbyte Solution</li><li>Asterdio</li><li>Awesome Motive</li><li>Baato Maps</li>
         <li>CareBoarding</li><li>CloudFactory</li><li>Cloudlaya</li><li>Code Pixelz Media</li><li>Codeyard</li><li>DataJourneyHQ</li>
@@ -225,7 +296,7 @@
       <div class="tm-pitch notch-box">
         <header>
           <h3>Email to your manager</h3>
-          <button class="tm-btn" type="button" data-copy="tm-pitch-text">Copy</button>
+          <button class="btn btn--ghost btn--sm btn--plain" type="button" data-copy="tm-pitch-text"><span class="btn__text">Copy</span></button>
         </header>
         <p class="tm-text" id="tm-pitch-text">Subject: Sending our team to AI Conf Asia 2027 (Jan 9, Kathmandu)
 
@@ -281,8 +352,14 @@ Thanks,
       <h2 id="tm-end">See your team in Kathmandu</h2>
       <p>January 9, 2027 · The Soaltee Kathmandu · NPR 6,000 until December 15</p>
       <div class="tm-cta">
-        <a class="tm-btn tm-btn--main" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener">Buy team tickets ↗</a>
-        <a class="tm-btn" href="mailto:contact@wwktm.com?subject=AI%20Conf%20Asia%202027%20team%20tickets">Questions? Email us</a>
+        <a class="btn btn--lime" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener noreferrer">
+          <span class="btn__text">Buy Team Tickets</span>
+          <span class="btn__tab" aria-hidden="true"><svg class="px-icon" viewBox="0 0 7 9"><use href="#px-arrow"/></svg></span>
+        </a>
+        <a class="btn btn--ghost" href="mailto:contact@wwktm.com?subject=AI%20Conf%20Asia%202027%20team%20tickets">
+          <span class="btn__text">Questions? Email Us</span>
+          <span class="btn__tab" aria-hidden="true"><svg class="px-icon" viewBox="0 0 7 9"><use href="#px-arrow"/></svg></span>
+        </a>
       </div>
     </section>
 
@@ -295,11 +372,11 @@ Thanks,
   <script>
     document.querySelectorAll('[data-copy]').forEach(btn => {
       btn.addEventListener('click', async () => {
+        const label = btn.querySelector('.btn__text');
         const text = document.getElementById(btn.dataset.copy).innerText;
         try { await navigator.clipboard.writeText(text); } catch (e) { return; }
-        btn.textContent = 'Copied';
-        btn.classList.add('is-done');
-        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1800);
+        label.textContent = 'Copied';
+        setTimeout(() => { label.textContent = 'Copy'; }, 1800);
       });
     });
   </script>
