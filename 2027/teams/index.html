@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bring Your Team — AI Conf Asia 2027 | Kathmandu, Jan 8–10</title>
+  <meta name="description" content="Bring your team to AI Conf Asia 2027 in Kathmandu, January 8–10. Every ticket is invoiced, bulk payment is available, and teams of 10 are listed as supporters.">
+  <link rel="canonical" href="https://aiconf.asia/2027/teams/">
+  <meta name="theme-color" content="#04060d">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Conf Asia 2027">
+  <meta property="og:title" content="Bring your team to AI Conf Asia 2027">
+  <meta property="og:description" content="Learn together, hire and get noticed. Invoiced tickets, bulk payment, and supporter recognition for teams of 10.">
+  <meta property="og:url" content="https://aiconf.asia/2027/teams/">
+  <meta property="og:image" content="https://aiconf.asia/2027/aiconf.jpg?v=2027-3">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@wwktm_com">
+
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Poppins:wght@500;600;700;800&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  <style>
+    /* Teams page: builds on the site tokens in style.css, same layout as the press kit */
+    .tm { padding-bottom: var(--section-y); }
+    .tm-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
+    .tm-top img { display: block; height: 34px; width: auto; }
+    .tm-top a.tm-back { font-family: var(--pixel); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); text-decoration: none; }
+    .tm-top a.tm-back:hover { color: var(--cyan); }
+
+    .tm-kicker { font-family: var(--pixel); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); }
+
+    .tm-hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(36px, 6vw, 80px) 0 clamp(30px, 5vw, 56px); border-bottom: 1px solid var(--line-soft); }
+    @media (max-width: 860px) { .tm-hero { grid-template-columns: 1fr; } }
+    .tm-hero h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1; font-size: clamp(2.4rem, 6vw, 4.6rem); margin: 14px 0 18px; }
+    .tm-hero h1 em { font-style: normal; color: var(--lime); }
+    .tm-hero p { max-width: 620px; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6; color: var(--text-muted); }
+    .tm-hero figure { margin: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-soft); }
+    .tm-hero figure img { display: block; width: 100%; height: auto; }
+
+    .tm-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .tm-btn { display: inline-flex; align-items: center; gap: 8px; font: 500 .95rem var(--body); color: var(--text); background: rgba(255,255,255,.07); border: 1px solid var(--line); border-radius: 999px; padding: 12px 22px; text-decoration: none; cursor: pointer; }
+    .tm-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .tm-btn--main { background: var(--lime); border-color: var(--lime); color: #060910; font-weight: 600; }
+    .tm-btn--main:hover { color: #060910; filter: brightness(1.08); }
+    .tm-btn.is-done { border-color: var(--green); color: var(--green); }
+
+    .tm-sec { padding-top: clamp(44px, 6vw, 72px); }
+    .tm-sec > h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 8px 0 22px; }
+    .tm-sec > p.tm-note { color: var(--text-muted); max-width: 720px; line-height: 1.6; margin: -10px 0 22px; }
+
+    .tm-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 860px) { .tm-why { grid-template-columns: 1fr; } }
+    .tm-card { padding: 24px 26px; }
+    .tm-card small { font-family: var(--pixel); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--lime); }
+    .tm-card h3 { font-family: var(--display); font-weight: 700; font-size: 1.3rem; margin: 8px 0 10px; }
+    .tm-card p { color: var(--text-muted); line-height: 1.6; font-size: .97rem; }
+
+    .tm-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .tm-fact { padding: 20px 22px; }
+    .tm-fact b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.02em; color: var(--lime); }
+    .tm-fact span { display: block; margin-top: 8px; color: var(--text-muted); font-size: .95rem; line-height: 1.5; }
+
+    .tm-supporter { display: grid; grid-template-columns: 1fr auto; gap: clamp(20px, 4vw, 48px); align-items: center; padding: clamp(24px, 4vw, 40px); background: var(--hero-b); border-radius: 18px; }
+    @media (max-width: 760px) { .tm-supporter { grid-template-columns: 1fr; } }
+    .tm-supporter .tm-kicker { color: var(--lime); }
+    .tm-supporter h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; font-size: clamp(1.8rem, 4vw, 3rem); margin: 10px 0 12px; }
+    .tm-supporter p { color: rgba(255,255,255,.86); line-height: 1.6; max-width: 560px; }
+    .tm-logos { display: grid; grid-template-columns: repeat(2, 150px); gap: 10px; }
+    .tm-logos a { display: grid; place-items: center; height: 74px; padding: 14px 18px; background: rgba(4,6,13,.35); border-radius: 12px; }
+    .tm-logos img { max-width: 100%; max-height: 40px; width: auto; height: auto; display: block; }
+
+    .tm-companies { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tm-companies li { list-style: none; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text-muted); font-size: .9rem; }
+
+    .tm-quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .tm-quote { margin: 0; padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .tm-quote blockquote { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+    .tm-quote blockquote strong { color: var(--lime); font-weight: 600; }
+    .tm-quote figcaption b { display: block; font-family: var(--display); font-weight: 700; }
+    .tm-quote figcaption span { display: block; color: var(--text-subtle); font-size: .85rem; margin-top: 2px; }
+
+    .tm-pitch { padding: 22px 24px; }
+    .tm-pitch header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .tm-pitch h3 { font-family: var(--pixel); font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--cyan); }
+    .tm-pitch .tm-btn { padding: 6px 14px; font-size: .8rem; }
+    .tm-pitch .tm-text { line-height: 1.65; color: rgba(255,255,255,.86); white-space: pre-line; }
+
+    .tm-faq { display: grid; gap: 10px; max-width: 860px; }
+    .tm-faq details { padding: 18px 22px; }
+    .tm-faq summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    .tm-faq summary::-webkit-details-marker { display: none; }
+    .tm-faq summary::after { content: "+"; font-family: var(--pixel); color: var(--cyan); }
+    .tm-faq details[open] summary::after { content: "–"; }
+    .tm-faq details p { margin-top: 12px; color: var(--text-muted); line-height: 1.6; }
+    .tm-faq a { color: var(--cyan); }
+
+    .tm-end { margin-top: clamp(50px, 7vw, 90px); text-align: center; }
+    .tm-end h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; font-size: clamp(1.8rem, 4vw, 3rem); }
+    .tm-end p { color: var(--text-muted); margin-top: 10px; }
+    .tm-end .tm-cta { justify-content: center; }
+
+    .tm-foot { margin-top: clamp(50px, 7vw, 90px); padding-top: 22px; border-top: 1px solid var(--line-soft); color: var(--text-subtle); font-size: .85rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+    .tm-foot a { color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="shell tm">
+
+    <div class="tm-top">
+      <a href="../" aria-label="AI Conf Asia 2027 — home"><img src="../assets/logo.svg" alt="AI Conf Asia" width="871" height="171"></a>
+      <a class="tm-back" href="../">← Back to the site</a>
+    </div>
+
+    <header class="tm-hero">
+      <div>
+        <p class="tm-kicker">Teams · Jan 8–10, 2027 · The Soaltee Kathmandu</p>
+        <h1>Bring your <em>team</em> to AI Conf Asia</h1>
+        <p>A day of talks from people who build and ship AI, 500+ builders from across Asia in one room, and a hike in the hills above Kathmandu. Come as a team, learn the same things on the same day, and go back to work with a shared plan.</p>
+        <div class="tm-cta">
+          <a class="tm-btn tm-btn--main" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener">Buy team tickets ↗</a>
+          <a class="tm-btn" href="#pitch">Pitch it to your manager</a>
+        </div>
+      </div>
+      <figure>
+        <img src="../assets/img/recap-2026.webp" alt="AI Conf Asia 2026 attendees in front of the LED wall" width="1280" height="720">
+      </figure>
+    </header>
+
+    <section class="tm-sec" aria-labelledby="tm-why">
+      <p class="tm-kicker">Why come together</p>
+      <h2 id="tm-why">One day, the whole team on the same page</h2>
+      <div class="tm-why">
+        <article class="tm-card notch-box">
+          <small>01 · Learn</small>
+          <h3>Learn it together</h3>
+          <p>Engineers, designers, researchers and product people hear the same talks and argue about them on the ride back. New ideas stick when more than one person in the company has seen them.</p>
+        </article>
+        <article class="tm-card notch-box">
+          <small>02 · Hire</small>
+          <h3>Hire and get noticed</h3>
+          <p>The people you want to hire are in the room. A team at AI Conf is how builders across Nepal and Asia get to know your company and the work you do.</p>
+        </article>
+        <article class="tm-card notch-box">
+          <small>03 · Bond</small>
+          <h3>A day out that counts</h3>
+          <p>Talks, hallway conversations and a community hike in the hills on Jan 10. It is the kind of offsite your team will still talk about in March.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="tm-sec" aria-labelledby="tm-how">
+      <p class="tm-kicker">How it works</p>
+      <h2 id="tm-how">Simple pricing, proper paperwork</h2>
+      <p class="tm-note">There&rsquo;s no team discount, because our prices are already as low as we can make them. What teams get is easy buying and a thank-you on our website.</p>
+      <div class="tm-facts">
+        <div class="tm-fact notch-box"><b>NPR 6,000</b><span>per ticket until December 15, then NPR 7,500. The same price for everyone, with no minimum.</span></div>
+        <div class="tm-fact notch-box"><b>Invoiced</b><span>Every ticket comes with an invoice, so it goes straight into your training or events budget.</span></div>
+        <div class="tm-fact notch-box"><b>Bulk payment</b><span>Pay for the whole team in one payment instead of collecting from each person.</span></div>
+        <div class="tm-fact notch-box"><b>10 tickets</b><span>Buy 10 or more and your company is listed as a supporter on the AI Conf Asia website.</span></div>
+      </div>
+    </section>
+
+    <section class="tm-sec" aria-labelledby="tm-supporter">
+      <div class="tm-supporter">
+        <div>
+          <p class="tm-kicker">Bring 10, get on the wall</p>
+          <h2 id="tm-supporter">Teams of 10 become supporters</h2>
+          <p>When your company buys 10 or more tickets, we add your logo to the supporters on aiconf.asia, next to the companies that make AI Conf Asia happen. Send us your logo after you buy.</p>
+          <div class="tm-cta">
+            <a class="tm-btn tm-btn--main" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener">Buy 10 tickets ↗</a>
+          </div>
+        </div>
+        <div class="tm-logos" aria-label="Current supporters">
+          <a href="https://arbyte.solutions/" target="_blank" rel="noopener noreferrer"><img src="../assets/sponsors/arbyte.svg" alt="Arbyte" loading="lazy"></a>
+          <a href="https://designerduo.studio/" target="_blank" rel="noopener noreferrer"><img src="../assets/sponsors/designerduo.webp" alt="Designer Duo" loading="lazy"></a>
+          <a href="https://guardsix.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/sponsors/guardsix.svg" alt="Guardsix" loading="lazy"></a>
+          <a href="https://www.creowis.com/" target="_blank" rel="noopener noreferrer"><img src="../assets/sponsors/creowis.webp" alt="CreoWis" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tm-sec" aria-labelledby="tm-came">
+      <p class="tm-kicker">They came in 2026</p>
+      <h2 id="tm-came">People from 100+ companies were there last year</h2>
+      <ul class="tm-companies">
+        <li>Abacus Insights</li><li>Act3 AI</li><li>Arbyte Solution</li><li>Asterdio</li><li>Awesome Motive</li><li>Baato Maps</li>
+        <li>CareBoarding</li><li>CloudFactory</li><li>Cloudlaya</li><li>Code Pixelz Media</li><li>Codeyard</li><li>DataJourneyHQ</li>
+        <li>Designer Duo</li><li>Diagonal Technologies</li><li>Digital Product Labs</li><li>ENPHO</li><li>Fusemachines</li><li>Golden Technosoft</li>
+        <li>Grepsr</li><li>GritFeat Solutions</li><li>Hazesoft</li><li>Hitachi Energy</li><li>Houzz</li><li>Infinite Computer Solutions</li>
+        <li>Kathmandu Codes</li><li>Leapfrog Technology</li><li>Logpoint</li><li>Multiplai Technologies</li><li>Nerd Platoon</li><li>Pairlab.ai</li>
+        <li>Plerion</li><li>PNC Bank</li><li>Programiz</li><li>Proshore</li><li>Roam Research</li><li>Saaspal</li>
+        <li>Synapse Technologies</li><li>Tekkon Technologies</li><li>Varicon</li><li>Verisk Nepal</li><li>Young Innovations</li><li>ZeroTB AI</li>
+      </ul>
+    </section>
+
+    <section class="tm-sec" aria-labelledby="tm-said">
+      <p class="tm-kicker">What people said</p>
+      <h2 id="tm-said">From AI Conf Asia 2026</h2>
+      <div class="tm-quotes">
+        <figure class="tm-quote notch-box">
+          <blockquote>&ldquo;It was super cool to see so many young, motivated faces already <strong>using the best industry techniques</strong> and knowing so much.&rdquo;</blockquote>
+          <figcaption><b>Vlad Dyachenko</b><span>Platform Engineer, OSS Contributor</span></figcaption>
+        </figure>
+        <figure class="tm-quote notch-box">
+          <blockquote>&ldquo;It&rsquo;s been a pleasure speaking at the conference and meeting people working across <strong>programming languages, philosophy, art and AI ethics</strong>.&rdquo;</blockquote>
+          <figcaption><b>Manu Chatterjee</b><span>VP &amp; Head of AI @ Leapfrog Technology</span></figcaption>
+        </figure>
+        <figure class="tm-quote notch-box">
+          <blockquote>&ldquo;There is an <strong>immense amount of energy</strong> from young people and practitioners presenting their ideas and thoughts.&rdquo;</blockquote>
+          <figcaption><b>Sayantika Banik</b><span>Founder @ DataJourneyHQ | PSF Fellow</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="tm-sec" id="pitch" aria-labelledby="tm-pitch">
+      <p class="tm-kicker">Convince your manager</p>
+      <h2 id="tm-pitch">Need a yes? Send this</h2>
+      <p class="tm-note">Fill in the brackets and send it. Copy it as it is or change it to fit your team.</p>
+      <div class="tm-pitch notch-box">
+        <header>
+          <h3>Email to your manager</h3>
+          <button class="tm-btn" type="button" data-copy="tm-pitch-text">Copy</button>
+        </header>
+        <p class="tm-text" id="tm-pitch-text">Subject: Sending our team to AI Conf Asia 2027 (Jan 9, Kathmandu)
+
+Hi [name],
+
+I'd like [N] of us to attend AI Conf Asia 2027 at The Soaltee Kathmandu on January 9. It's a full day of talks from people building and shipping AI in production, with 500+ engineers, researchers and founders from across Asia.
+
+Why it's worth it:
+• We'd all hear the same ideas and could bring back a shared plan for [our AI project / roadmap].
+• It's a good place to meet people we might want to hire.
+• Tickets are NPR 6,000 each until December 15 (NPR 7,500 after), invoiced, and we can pay for everyone in one bulk payment.
+• If we buy 10, the company is listed as a supporter on the AI Conf Asia website.
+
+Total: [N] × NPR 6,000 = NPR [total]. Details: https://aiconf.asia/2027/teams/
+
+Thanks,
+[your name]</p>
+      </div>
+    </section>
+
+    <section class="tm-sec" aria-labelledby="tm-faq">
+      <p class="tm-kicker">Questions</p>
+      <h2 id="tm-faq">Team FAQ</h2>
+      <div class="tm-faq">
+        <details class="notch-box">
+          <summary>Is there a group discount?</summary>
+          <p>No. Tickets are already priced as low as we can make them. Teams that buy 10 or more tickets are listed as supporters on our website instead.</p>
+        </details>
+        <details class="notch-box">
+          <summary>Do we get an invoice?</summary>
+          <p>Yes. Every ticket is invoiced, so you can claim it as a training or events expense.</p>
+        </details>
+        <details class="notch-box">
+          <summary>Can we pay for everyone at once?</summary>
+          <p>Yes. Bulk payment is available, so one person or your finance team can pay for the whole team. Start at <a href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener">tickets.wwktm.com/corporate</a>.</p>
+        </details>
+        <details class="notch-box">
+          <summary>When do prices go up?</summary>
+          <p>Regular tickets are NPR 6,000 until December 15, then NPR 7,500. Last year we sold out 10 days before the event, so don&rsquo;t leave it late.</p>
+        </details>
+        <details class="notch-box">
+          <summary>What happens on each day?</summary>
+          <p>Jan 8 is a dinner for speakers, sponsors, organizers and Micro Sponsor ticket holders. Jan 9 is the conference at The Soaltee Kathmandu. Jan 10 is the community hike, which has limited places.</p>
+        </details>
+        <details class="notch-box">
+          <summary>We&rsquo;d like to do more than buy tickets.</summary>
+          <p>Email <a href="mailto:contact@wwktm.com?subject=AI%20Conf%20Asia%202027%20sponsorship">contact@wwktm.com</a> and we&rsquo;ll send you the sponsorship options.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="tm-end" aria-labelledby="tm-end">
+      <h2 id="tm-end">See your team in Kathmandu</h2>
+      <p>January 9, 2027 · The Soaltee Kathmandu · NPR 6,000 until December 15</p>
+      <div class="tm-cta">
+        <a class="tm-btn tm-btn--main" href="https://tickets.wwktm.com/corporate" target="_blank" rel="noopener">Buy team tickets ↗</a>
+        <a class="tm-btn" href="mailto:contact@wwktm.com?subject=AI%20Conf%20Asia%202027%20team%20tickets">Questions? Email us</a>
+      </div>
+    </section>
+
+    <footer class="tm-foot">
+      <span>&copy; 2027 AI Conf Asia · Kathmandu, Nepal</span>
+      <a href="../">aiconf.asia/2027</a>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = document.getElementById(btn.dataset.copy).innerText;
+        try { await navigator.clipboard.writeText(text); } catch (e) { return; }
+        btn.textContent = 'Copied';
+        btn.classList.add('is-done');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>
