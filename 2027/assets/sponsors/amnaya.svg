@@ -1,0 +1,10 @@
+<svg viewBox="0 0 372 88" role="img" aria-label="ĀmnāyaTech" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(8,12) scale(0.6667)" fill="none" stroke="#ffffff" stroke-linecap="round">
+            <path d="M34 23 a14 14 0 0 1 28 0 Z" fill="#b87333" stroke="none"></path>
+            <path d="M12 30 H84" stroke-width="9"></path>
+            <path d="M16 78 H80" stroke-width="9"></path>
+            <path d="M23 30 V78 M73 30 V78" stroke-width="9"></path>
+            <path d="M29 57 c6.3 -8.5 12.7 8.5 19 0 s12.7 8.5 19 0" stroke-width="7"></path>
+          </g>
+          <text x="88" y="57" font-family="'Playfair Display', Georgia, serif" font-weight="600" font-size="38" letter-spacing="0.5" fill="#ffffff">ĀmnāyaTech</text>
+        </svg>
