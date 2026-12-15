@@ -1842,7 +1842,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
    11D. VENUE
    -------------------------------------------------------------------------- */
 .venue { background: #070910; }
-main > .section.venue { padding-top: clamp(56px, 6vw, 88px); }
+main > .section.venue { padding-top: clamp(56px, 6vw, 88px); padding-bottom: clamp(24px, 3vw, 40px); }
 .venue__grid { display: grid; gap: 2.5rem; align-items: center; }
 .venue__media { aspect-ratio: 16 / 9; margin: 0; }
 .venue__body h2 { margin-top: 1rem; }
@@ -1884,7 +1884,7 @@ main > .section.venue { padding-top: clamp(56px, 6vw, 88px); }
    12. TICKETS
    -------------------------------------------------------------------------- */
 .tickets { background: var(--bg-raise); }
-main > .section.tickets { padding-top: clamp(48px, 5vw, 72px); }
+main > .section.tickets { padding-top: clamp(32px, 4vw, 56px); }
 .tickets__grid {
   display: grid;
   gap: 22px;
