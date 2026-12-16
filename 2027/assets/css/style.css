@@ -2046,8 +2046,47 @@ main > .section.tickets { padding-top: clamp(32px, 4vw, 56px); }
   font-size: .875rem;
   line-height: 1.65;
   color: var(--text-muted);
+  text-align: center;
 }
 .tickets__note strong { color: var(--text); }
+
+.attendee-companies {
+  margin-top: 20px;
+  padding-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.attendee-companies__list:last-child { margin-bottom: 0; }
+.attendee-companies h3.display { margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); }
+.attendee-companies p { margin: 6px 0 0; color: var(--text-muted); font-size: .8125rem; }
+.attendee-companies__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+  font-size: .875rem;
+}
+.attendee-companies__list li {
+  --n: 4px;
+  --stroke: transparent;
+  padding: 6px 12px;
+  max-width: 100%;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) and (pointer: fine) {
+  .attendee-companies__list li:hover {
+    --stroke: rgba(201, 242, 77, .2);
+    color: #fff;
+    box-shadow: inset 0 0 0 40px rgba(201, 242, 77, .09);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .attendee-companies__list li { transition: color var(--dur) ease, box-shadow var(--dur) ease; }
+  }
+}
 
 /* --------------------------------------------------------------------------
    13. SPONSORS
@@ -2219,6 +2258,18 @@ main > .section.tickets { padding-top: clamp(32px, 4vw, 56px); }
   --stroke: var(--line);
 }
 .faq__item[open] { --fill: #101319; --stroke: rgba(255, 255, 255, .22); }
+
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .faq__item::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 200ms var(--ease), content-visibility 200ms allow-discrete;
+    }
+    .faq__item[open]::details-content { block-size: auto; }
+  }
+}
 
 .faq__q {
   display: flex;
@@ -2879,7 +2930,8 @@ main > .section.tickets { padding-top: clamp(32px, 4vw, 56px); }
   .footer__socials a { display: grid; place-items: center; width: 44px; height: 44px; }
   .footer__cols { gap: 2rem; }
   .footer__legal {
-    align-items: flex-start;
+    justify-content: center;
+    text-align: center;
     gap: .75rem;
     padding-block: 1.15rem 1.5rem;
     font-size: .75rem;

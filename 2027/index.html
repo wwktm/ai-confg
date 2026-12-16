@@ -915,14 +915,14 @@
     </section>
 
     <!-- ============================== TICKETS ============================== -->
-    <section class="section tickets" id="tickets">
+    <section class="section tickets">
       <div class="shell">
         <div class="section-head">
           <h2 class="display">Choose Your<br>Way In</h2>
           <p class="lede">Every ticket includes admission to the January 9 conference. You can express interest in the January 10 community hike, but spots are limited and confirmed on the day of the event. Regular tickets go up to NPR 7,500 after January 1.</p>
         </div>
 
-        <div class="tickets__soldout notch-box">
+        <div class="tickets__soldout notch-box" id="tickets">
           <p class="tickets__soldout-name">Believer Ticket <span>First 30 tickets</span></p>
           <p class="tickets__soldout-price"><s>NPR 4,000</s></p>
           <p class="tickets__soldout-stamp">Sold out</p>
@@ -984,6 +984,42 @@
 
         <!-- Shared payment instructions; tier-specific billing and dinner access stay in the cards. -->
         <p class="tickets__note"><strong>Payment:</strong> Pay in NPR via Fonepay. For international USD payments, register first and we&rsquo;ll contact you to arrange payment. Your ticket is confirmed once payment is verified.</p>
+
+        <section class="attendee-companies" aria-labelledby="attendee-companies-title">
+          <h3 class="display" id="attendee-companies-title">Who&rsquo;s Attending?</h3>
+          <p>Join engineers, founders, and product leaders from these companies.</p>
+          <ul class="attendee-companies__list" role="list" aria-label="Companies represented at AI Conf Asia 2027">
+            <li class="notch-box">Amnaya Tech &amp; Research</li>
+            <li class="notch-box">Arbyte Solutions</li>
+            <li class="notch-box">Awesome Motive</li>
+            <li class="notch-box">Bajra Technologies</li>
+            <li class="notch-box">Build Change</li>
+            <li class="notch-box">Chordpedia</li>
+            <li class="notch-box">Covalent Networks</li>
+            <li class="notch-box">Designer Duo Studio</li>
+            <li class="notch-box">Digital Product Labs</li>
+            <li class="notch-box">ENPHO</li>
+            <li class="notch-box">Franchise Compass</li>
+            <li class="notch-box">Genese Solution</li>
+            <li class="notch-box">Gurkha Technology</li>
+            <li class="notch-box">HCL Technologies</li>
+            <li class="notch-box">Himalogic</li>
+            <li class="notch-box">Illusio Solution</li>
+            <li class="notch-box">JankariTech</li>
+            <li class="notch-box">Lalitpur Engineering College</li>
+            <li class="notch-box">Major League Hacking</li>
+            <li class="notch-box">Make KTM (A &amp; G Tech)</li>
+            <li class="notch-box">Plantura</li>
+            <li class="notch-box">Source Code</li>
+            <li class="notch-box">Taatviks Tech</li>
+            <li class="notch-box">Tangible Careers</li>
+            <li class="notch-box">Thxlab</li>
+            <li class="notch-box">U &amp; J Enterprises</li>
+            <li class="notch-box">Vynspire AI Labs</li>
+            <li class="notch-box">WesionaryTEAM</li>
+            <li class="notch-box">Wiseyak</li>
+          </ul>
+        </section>
       </div>
     </section>
 
@@ -1004,7 +1040,7 @@
         </div>
 
         <div class="sponsor-grid sponsor-grid--gold">
-          <div class="sponsor-cell sponsor-cell--round notch-box"><img src="assets/sponsors/harvest-moon.webp" alt="Harvest Moon" width="224" height="224" loading="lazy"><span class="sponsor-cell__tag">Travel Partner</span></div>
+          <a class="sponsor-cell sponsor-cell--round notch-box" href="https://harvestmoongroup.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/harvest-moon.webp" alt="Harvest Moon" width="224" height="224" loading="lazy"><span class="sponsor-cell__tag">Travel Partner</span></a>
           <div class="sponsor-cell sponsor-slot notch-box"><span class="sponsor-slot__label">Gold Sponsor</span></div>
           <div class="sponsor-cell sponsor-slot notch-box"><span class="sponsor-slot__label">Gold Sponsor</span></div>
         </div>
@@ -1989,6 +2025,7 @@
         var hovering = false;
         var pointer = { x: -9999, y: -9999, targetX: -9999, targetY: -9999 };
         var layout = null;
+        var mobileWordmark = window.matchMedia('(max-width: 700px)');
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var holeStar = new Path2D('M21.3713 14.8301C21.0152 13.8487 19.6274 13.8487 19.2713 14.8301L18.0324 18.2466C17.9212 18.5529 17.682 18.7955 17.3772 18.9107L13.9664 20.1989C13.0032 20.5627 13.0032 21.9249 13.9664 22.2887L17.3772 23.5766C17.682 23.6918 17.9213 23.9344 18.0324 24.2407L19.2713 27.6567C19.6273 28.6383 21.0153 28.6383 21.3713 27.6567L22.6102 24.2407C22.7213 23.9343 22.9608 23.6918 23.2656 23.5766L26.6762 22.2887C27.6395 21.9249 27.6394 20.5627 26.6762 20.1989L23.2656 18.9107C22.9609 18.7955 22.7214 18.5529 22.6102 18.2466L21.3713 14.8301Z');
         var holeCenter = { x: 20.8, y: 20.75 };
@@ -2035,17 +2072,17 @@
           offContext.drawImage(source, minX, minY, sourceWidth, sourceHeight, offsetX, 0, drawWidth, drawHeight);
           layout = { scale: scale, offsetX: offsetX, minX: minX, minY: minY };
           var alpha = offContext.getImageData(0, 0, offscreen.width, offscreen.height).data;
-          var spacing = Math.max(8, Math.min(14, width / 190));
+          var spacing = mobileWordmark.matches ? 4 : Math.max(8, Math.min(14, width / 190));
           lines = [];
 
           for (var x = spacing / 2; x < width; x += spacing) {
             var px = Math.min(offscreen.width - 1, Math.round(x));
             var runStart = -1;
-            for (var y = 0; y <= height; y += 1) {
-              var inside = y < height && alpha[(Math.round(y) * offscreen.width + px) * 4 + 3] > 45;
+            for (var y = 0; y <= offscreen.height; y += 1) {
+              var inside = y < offscreen.height && alpha[(y * offscreen.width + px) * 4 + 3] > 45;
               if (inside && runStart < 0) runStart = y;
               if (!inside && runStart >= 0) {
-                if (y - runStart > 2) lines.push({ x: x, y1: runStart, y2: y - 1 });
+                if (y - runStart > 2) lines.push({ x: x, y1: runStart, y2: y });
                 runStart = -1;
               }
             }
@@ -2063,6 +2100,8 @@
           pointer.y += (pointer.targetY - pointer.y) * .09;
           var influenceRadius = Math.max(90, height * .62);
 
+          var isMobile = mobileWordmark.matches;
+          context.lineCap = 'butt';
           lines.forEach(function (line) {
             var middleY = (line.y1 + line.y2) / 2;
             var dx = line.x - pointer.x;
@@ -2072,7 +2111,7 @@
             context.beginPath();
             context.moveTo(line.x, line.y1);
             context.lineTo(line.x, line.y2);
-            context.lineWidth = 1.25 + proximity * 1.75;
+            context.lineWidth = isMobile ? 1.5 : 2;
             context.strokeStyle = 'rgba(210,220,227,' + (.26 + proximity * .28) + ')';
             context.stroke();
           });
