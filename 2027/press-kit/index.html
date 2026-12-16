@@ -34,10 +34,14 @@
     .pk-top a.pk-back:hover { color: var(--cyan); }
 
     .pk-hero { padding: clamp(40px, 7vw, 90px) 0 clamp(30px, 5vw, 56px); border-bottom: 1px solid var(--line-soft); }
-    .pk-kicker { font-family: var(--pixel); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); }
+    .pk-kicker, .pk-hero .pk-kicker { font-family: var(--pixel); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
     .pk-hero h1 { font-family: var(--display); font-weight: 800; letter-spacing: -.03em; line-height: 1; font-size: clamp(2.4rem, 6vw, 4.6rem); margin: 14px 0 18px; }
     .pk-hero p { max-width: 720px; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6; color: var(--text-muted); }
 
+    .pk-hero .pk-event-meta { color: var(--text); font-weight: 600; }
+    .pk-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .pk-jump a { display: inline-block; padding-block: 10px; }
+    .pk-sec > h2[id] { scroll-margin-top: 16px; }
     .pk-sec { padding-top: clamp(44px, 6vw, 72px); }
     .pk-sec > h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin: 8px 0 22px; }
     .pk-sec > p.pk-note { color: var(--text-muted); max-width: 720px; line-height: 1.6; margin: -10px 0 22px; }
@@ -46,7 +50,7 @@
     @media (max-width: 860px) { .pk-facts { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 520px) { .pk-facts { grid-template-columns: 1fr; } }
     .pk-fact { padding: 20px 22px; }
-    .pk-fact dt { font-family: var(--pixel); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-subtle); }
+    .pk-fact dt { font-family: var(--pixel); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
     .pk-fact dd { margin: 8px 0 0; font-size: 1rem; line-height: 1.5; }
     .pk-fact dd a { color: var(--cyan); }
 
@@ -66,24 +70,47 @@
 
     .pk-days { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
     .pk-day { padding: 22px 24px; }
-    .pk-day small { font-family: var(--pixel); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-subtle); }
+    .pk-day small { font-family: var(--pixel); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
     .pk-day h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; margin: 6px 0 8px; }
     .pk-day p { color: var(--text-muted); line-height: 1.55; font-size: .95rem; }
 
-    .pk-speakers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .pk-speakers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 640px) { .pk-speakers { grid-template-columns: 1fr; } }
     .pk-spk { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; padding: 18px 20px; }
     .pk-spk img { width: 96px; height: 96px; object-fit: cover; display: block; }
     .pk-spk b { font-family: var(--display); font-size: 1.1rem; font-weight: 700; }
     .pk-spk span { display: block; color: var(--text-subtle); font-size: .85rem; line-height: 1.45; margin-top: 4px; }
     .pk-spk em { display: block; font-style: normal; color: var(--cyan); font-size: .92rem; line-height: 1.45; margin-top: 8px; }
 
-    .pk-assets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .pk-assets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 760px) { .pk-assets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 480px) { .pk-assets { grid-template-columns: 1fr; } }
+    .pk-logo-palette { grid-column: 1 / -1; padding: 18px; }
+    .pk-disclosure > summary { cursor: pointer; font-weight: 600; }
+    .pk-logo-palette h3 { margin: 16px 0 12px; font-size: 1rem; }
+    .pk-long { grid-column: 1 / -1; padding: 16px 18px; }
+    .pk-long .pk-block { padding: 16px 0 0; }
+    .pk-logo-gradient {
+      height: 20px;
+      /* Same color stops as the animated homepage logo in assets/logo.svg. */
+      background: linear-gradient(97deg, #39e7ff, #8d7cff, #ff5cde, #ff647c, #ffd84a, #bfff4a, #43ffd2, #39e7ff);
+    }
+    .pk-logo-codes { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; margin: 12px 0 0; padding: 0; }
+    .pk-logo-codes li { font-size: .8125rem; color: var(--text-muted); }
+    .pk-logo-codes li::before { content: ""; display: inline-block; width: .65rem; height: .65rem; margin-inline-end: .4rem; background: var(--swatch); }
+    .pk-embed { margin-top: 16px; }
+    .pk-embed label { display: block; margin-bottom: 6px; font-size: .875rem; }
+    .pk-embed textarea { display: block; width: 100%; padding: 8px; background: var(--bg); color: var(--text-muted); border: 1px solid var(--line); font: .8125rem monospace; }
+    .pk-embed .pk-btn { margin-top: 8px; }
     .pk-asset { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
     .pk-asset figure { margin: 0; display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 22px; background: #0f1320; }
     .pk-asset figure.is-blue { background: var(--hero-b); }
+    .pk-asset figure.is-light { background: #f3f4f7; }
     .pk-asset figure.is-photo { padding: 0; }
     .pk-asset figure img { max-width: 100%; max-height: 100%; display: block; }
     .pk-asset figure.is-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .pk-share-asset { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
+    @media (max-width: 480px) { .pk-share-asset { grid-template-columns: 1fr; } }
     .pk-asset div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
     .pk-asset div span { font-size: .9rem; color: var(--text-muted); }
     .pk-asset a { font: 500 .8rem var(--body); color: var(--cyan); text-decoration: none; white-space: nowrap; }
@@ -122,10 +149,98 @@
     <header class="pk-hero">
       <p class="pk-kicker">Press kit · Media &amp; partners</p>
       <h1>AI Conf Asia 2027</h1>
-      <p>Everything you need to write about or promote AI Conf Asia 2027. Use any of the text, numbers and logos on this page as they are, or adapt them to your voice. For anything else, email <a href="mailto:contact@wwktm.com?subject=AI%20Conf%20Asia%202027%20press">contact@wwktm.com</a>.</p>
+      <p class="pk-event-meta">January 8–10, 2027 · The Soaltee Kathmandu</p>
+      <p>Event facts, ready-to-use copy, and brand assets for media and partners.</p>
+      <nav class="pk-jump" aria-label="Press kit quick links">
+        <a class="pk-btn" href="#pk-assets">Download assets</a>
+        <a class="pk-btn" href="#pk-desc">Copy event text</a>
+        <a class="pk-btn" href="#pk-speakers">View speakers</a>
+      </nav>
     </header>
 
     <!-- Key facts -->
+    <section class="pk-sec" aria-labelledby="pk-facts">
+      <p class="pk-kicker">At a glance</p>
+      <h2 id="pk-facts">Key facts</h2>
+      <dl class="pk-facts">
+        <div class="pk-fact notch-box"><dt>Event</dt><dd>AI Conf Asia 2027</dd></div>
+        <div class="pk-fact notch-box"><dt>Dates</dt><dd>January 8–10, 2027<br>Main conference: Saturday, January 9</dd></div>
+        <div class="pk-fact notch-box"><dt>Location</dt><dd>The Soaltee Kathmandu, Nepal</dd></div>
+        <div class="pk-fact notch-box"><dt>Organizer</dt><dd>Web Weekend Kathmandu (wwktm), a community running tech events since 2018</dd></div>
+        <div class="pk-fact notch-box"><dt>Who it&rsquo;s for</dt><dd>Engineers, designers, founders and product builders working with AI</dd></div>
+        <div class="pk-fact notch-box"><dt>Website &amp; tickets</dt><dd><a href="https://aiconf.asia/2027/">aiconf.asia/2027</a><br><a href="https://aiconf.asia/2027/#tickets">Tickets</a> from NPR 6,000</dd></div>
+      </dl>
+    </section>
+
+    <!-- Schedule -->
+    <section class="pk-sec" aria-labelledby="pk-days">
+      <p class="pk-kicker">Three days</p>
+      <h2 id="pk-days">Schedule</h2>
+      <div class="pk-days">
+        <div class="pk-day notch-box"><small>Fri · Jan 8</small><h3>Community dinner</h3><p>An evening with speakers, sponsors, organizers and Micro Sponsor ticket holders before the main day.</p></div>
+        <div class="pk-day notch-box"><small>Sat · Jan 9</small><h3>Talks &amp; keynotes</h3><p>Builders from across Asia and beyond share how they build, ship and scale with AI, from research to production.</p></div>
+        <div class="pk-day notch-box"><small>Sun · Jan 10</small><h3>Community hike</h3><p>Fresh air, Himalayan views and the conversations that continue after the stage. Limited places.</p></div>
+      </div>
+    </section>
+
+    <!-- Media assets -->
+    <section class="pk-sec" aria-labelledby="pk-assets">
+      <p class="pk-kicker">Download</p>
+      <h2 id="pk-assets">Logos &amp; images</h2>
+      <p class="pk-note">Please don&rsquo;t stretch, recolour or redraw the logo. Use the white logo on dark backgrounds and the black logo on light backgrounds.</p>
+      <div class="pk-assets">
+        <div class="pk-asset pk-share-asset notch-box">
+          <figure class="is-photo"><img src="../aiconf.jpg" alt="AI Conf Asia 2027 share image" loading="lazy"></figure>
+          <div><span>Share image · 1200×630 JPG</span><a href="../aiconf.jpg" download="ai-conf-asia-2027.jpg">Download</a></div>
+        </div>
+        <div class="pk-asset notch-box">
+          <figure><img src="../assets/logo.svg" alt="AI Conf Asia logo" loading="lazy"></figure>
+          <div><span>White + gradient, animated · SVG</span><a href="../assets/logo.svg" download="ai-conf-asia-logo.svg">Download</a></div>
+        </div>
+        <div class="pk-asset notch-box">
+          <figure><img src="../assets/logo-static.svg" alt="AI Conf Asia logo, static" loading="lazy"></figure>
+          <div><span>White + gradient, static · SVG</span><a href="../assets/logo-static.svg" download="ai-conf-asia-logo-static.svg">Download</a></div>
+        </div>
+        <div class="pk-asset notch-box">
+          <figure class="is-blue"><img src="../assets/logo-white.svg" alt="AI Conf Asia logo, all white" loading="lazy"></figure>
+          <div><span>Logo, white · SVG</span><a href="../assets/logo-white.svg" download="ai-conf-asia-logo-white.svg">Download</a></div>
+        </div>
+        <div class="pk-asset notch-box">
+          <figure class="is-light"><img src="../assets/logo-black-animated.svg" alt="AI Conf Asia logo, black with animated gradient" loading="lazy"></figure>
+          <div><span>Black + gradient, animated · SVG</span><a href="../assets/logo-black-animated.svg" download="ai-conf-asia-logo-black-animated.svg">Download</a></div>
+        </div>
+        <div class="pk-asset notch-box">
+          <figure class="is-light"><img src="../assets/logo-black-gradient.svg" alt="AI Conf Asia logo, black with static gradient" loading="lazy"></figure>
+          <div><span>Black + gradient, static · SVG</span><a href="../assets/logo-black-gradient.svg" download="ai-conf-asia-logo-black-gradient.svg">Download</a></div>
+        </div>
+        <div class="pk-asset notch-box">
+          <figure class="is-light"><img src="../assets/logo-black.svg" alt="AI Conf Asia logo, all black" loading="lazy"></figure>
+          <div><span>Logo, black · SVG</span><a href="../assets/logo-black.svg" download="ai-conf-asia-logo-black.svg">Download</a></div>
+        </div>
+        <details class="pk-logo-palette pk-disclosure notch-box">
+          <summary>Brand details &amp; embed code</summary>
+          <h3>The animated &ldquo;Asia&rdquo; gradient</h3>
+          <div class="pk-logo-gradient" aria-hidden="true"></div>
+          <ul class="pk-logo-codes" aria-label="Gradient colors in order" role="list">
+            <li style="--swatch:#39E7FF"><code>#39E7FF</code></li>
+            <li style="--swatch:#8D7CFF"><code>#8D7CFF</code></li>
+            <li style="--swatch:#FF5CDE"><code>#FF5CDE</code></li>
+            <li style="--swatch:#FF647C"><code>#FF647C</code></li>
+            <li style="--swatch:#FFD84A"><code>#FFD84A</code></li>
+            <li style="--swatch:#BFFF4A"><code>#BFFF4A</code></li>
+            <li style="--swatch:#43FFD2"><code>#43FFD2</code></li>
+          </ul>
+          <div class="pk-embed">
+            <label for="pk-logo-embed">Embed the animated black logo</label>
+            <textarea id="pk-logo-embed" rows="2" readonly>&lt;img src="https://aiconf.asia/2027/assets/logo-black-animated.svg" alt="AI Conf Asia" width="871" height="171"&gt;</textarea>
+            <button class="pk-btn" type="button" id="pk-copy-embed">Copy embed code</button>
+            <span id="pk-embed-status" role="status"></span>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Flyer -->
     <section class="pk-sec" aria-labelledby="pk-flyer">
       <p class="pk-kicker">Spread the word</p>
       <h2 id="pk-flyer">Share the flyer</h2>
@@ -153,32 +268,6 @@ Tickets: https://aiconf.asia/2027/
       </div>
     </section>
 
-    <section class="pk-sec" aria-labelledby="pk-facts">
-      <p class="pk-kicker">At a glance</p>
-      <h2 id="pk-facts">Key facts</h2>
-      <dl class="pk-facts">
-        <div class="pk-fact notch-box"><dt>Event</dt><dd>AI Conf Asia 2027</dd></div>
-        <div class="pk-fact notch-box"><dt>Dates</dt><dd>January 8–10, 2027<br>Main conference: Saturday, January 9</dd></div>
-        <div class="pk-fact notch-box"><dt>Location</dt><dd>Kathmandu, Nepal</dd></div>
-        <div class="pk-fact notch-box"><dt>Organizer</dt><dd>Web Weekend Kathmandu (wwktm), a community running tech events since 2018</dd></div>
-        <div class="pk-fact notch-box"><dt>Who it&rsquo;s for</dt><dd>Engineers, designers, founders and product builders working with AI</dd></div>
-        <div class="pk-fact notch-box"><dt>Website &amp; tickets</dt><dd><a href="https://aiconf.asia/2027/">aiconf.asia/2027</a><br><a href="https://aiconf.asia/2027/#tickets">Tickets</a> from NPR 6,000</dd></div>
-      </dl>
-    </section>
-
-    <!-- Numbers -->
-    <section class="pk-sec" aria-labelledby="pk-numbers">
-      <p class="pk-kicker">Track record</p>
-      <h2 id="pk-numbers">AI Conf 2026 in numbers</h2>
-      <div class="pk-stats">
-        <div class="pk-stat notch-box"><b>450+</b><span>attendees at the 2026 conference</span></div>
-        <div class="pk-stat notch-box"><b>10 days</b><span>before the event, tickets sold out</span></div>
-        <div class="pk-stat notch-box"><b>100+</b><span>Nepali companies represented</span></div>
-        <div class="pk-stat notch-box"><b>300K+</b><span>social media views across our channels</span></div>
-        <div class="pk-stat notch-box"><b>10+</b><span>speakers sharing practical experience</span></div>
-      </div>
-    </section>
-
     <!-- Descriptions -->
     <section class="pk-sec" aria-labelledby="pk-desc">
       <p class="pk-kicker">Copy &amp; paste</p>
@@ -192,20 +281,23 @@ Tickets: https://aiconf.asia/2027/
           <header><h3>Short · about 50 words</h3><button class="pk-btn" type="button" data-copy>Copy</button></header>
           <p class="pk-text">AI Conf Asia 2027 is a three-day gathering for the people building with AI, held in Kathmandu, Nepal, on January 8–10, 2027. Practitioners from across Asia and beyond share how they build, ship and scale AI, followed by a community hike in the hills above Kathmandu.</p>
         </article>
-        <article class="pk-block notch-box">
-          <header><h3>Long · about 150 words</h3><button class="pk-btn" type="button" data-copy>Copy</button></header>
-          <p class="pk-text">AI Conf Asia 2027 brings together engineers, designers, founders and product builders shaping the future of AI. It takes place in Kathmandu, Nepal, from January 8 to 10, 2027.
+        <details class="pk-disclosure pk-long notch-box">
+          <summary>Read the full event description</summary>
+          <article class="pk-block">
+            <header><h3>Long · about 150 words</h3><button class="pk-btn" type="button" data-copy>Copy</button></header>
+            <p class="pk-text">AI Conf Asia 2027 brings together engineers, designers, founders and product builders shaping the future of AI. It takes place in Kathmandu, Nepal, from January 8 to 10, 2027.
 
 The 2026 edition drew 450+ attendees from 100+ Nepali companies and sold out ten days before the event. In 2027 the conference grows into a more international meeting of AI builders, with local and international speakers sharing practical lessons from real projects, from research to production.
 
 The three days begin with a community dinner for speakers, sponsors and organizers on January 8. The main day of talks and keynotes is on January 9. On January 10 everyone heads outdoors for a community hike with Himalayan views, a wwktm tradition since 2018.
 
 AI Conf Asia is organized by Web Weekend Kathmandu (wwktm), the community behind Tech Kura Kani meetups and BarCamp Kathmandu.</p>
-        </article>
+          </article>
+        </details>
       </div>
     </section>
 
-    <!-- Social -->
+    <!-- Social copy -->
     <section class="pk-sec" aria-labelledby="pk-social">
       <p class="pk-kicker">Ready to post</p>
       <h2 id="pk-social">Social media copy</h2>
@@ -228,17 +320,6 @@ Last year&rsquo;s edition brought together 450+ people from 100+ companies and s
       </div>
     </section>
 
-    <!-- Schedule -->
-    <section class="pk-sec" aria-labelledby="pk-days">
-      <p class="pk-kicker">Three days</p>
-      <h2 id="pk-days">Schedule</h2>
-      <div class="pk-days">
-        <div class="pk-day notch-box"><small>Fri · Jan 8</small><h3>Community dinner</h3><p>An evening with speakers, sponsors, organizers and Micro Sponsor ticket holders before the main day.</p></div>
-        <div class="pk-day notch-box"><small>Sat · Jan 9</small><h3>Talks &amp; keynotes</h3><p>Builders from across Asia and beyond share how they build, ship and scale with AI, from research to production.</p></div>
-        <div class="pk-day notch-box"><small>Sun · Jan 10</small><h3>Community hike</h3><p>Fresh air, Himalayan views and the conversations that continue after the stage. Limited places.</p></div>
-      </div>
-    </section>
-
     <!-- Speakers -->
     <section class="pk-sec" aria-labelledby="pk-speakers">
       <p class="pk-kicker">Announced so far</p>
@@ -253,31 +334,35 @@ Last year&rsquo;s edition brought together 450+ people from 100+ companies and s
           <img src="../assets/speakers/2027/anastasiia.webp" alt="Anastasiia Bykova" width="96" height="96" loading="lazy">
           <div><b>Anastasiia Bykova</b><span>Head of Product, Marketplace Quality &amp; AI, Yango</span><em>Turning Every Trip into Insight: Embedding AI on Both Sides of a Ride-Hailing Marketplace</em></div>
         </div>
+        <div class="pk-spk notch-box">
+          <img src="../assets/speakers/2027/michelle.webp" alt="Michelle Duke" width="96" height="96" loading="lazy">
+          <div><b>Michelle Duke</b><span>Developer advocate, community manager &amp; content creator</span><em>Effective Use of AI: Before, During, After</em></div>
+        </div>
+        <div class="pk-spk notch-box">
+          <img src="../assets/speakers/2027/tapas.webp" alt="Tapas Adhikary" width="96" height="96" loading="lazy">
+          <div><b>Tapas Adhikary</b><span>Founder, CreoWis; creator of tapaScript</span><em>The Next User of Your App Might NOT Be a Human</em></div>
+        </div>
+        <div class="pk-spk notch-box">
+          <img src="../assets/speakers/2027/ashaya.webp" alt="Ashaya Sharma" width="96" height="96" loading="lazy">
+          <div><b>Ashaya Sharma</b><span>AI Engineer, Cohere; Founder, Honeycomb AI</span><em>Evaluating Agentic Harnesses</em></div>
+        </div>
+        <div class="pk-spk notch-box">
+          <img src="../assets/speakers/2027/rupak.webp" alt="Rupak Raj Ghimire" width="96" height="96" loading="lazy">
+          <div><b>Rupak Raj Ghimire</b><span>PhD scholar, ILPRL, Kathmandu University</span><em>Why Nepali Suffers in Frontier LLMs</em></div>
+        </div>
       </div>
     </section>
 
-    <!-- Assets -->
-    <section class="pk-sec" aria-labelledby="pk-assets">
-      <p class="pk-kicker">Download</p>
-      <h2 id="pk-assets">Logos &amp; images</h2>
-      <p class="pk-note">Please don&rsquo;t stretch, recolour or redraw the logo. Use it on a dark background where you can.</p>
-      <div class="pk-assets">
-        <div class="pk-asset notch-box">
-          <figure><img src="../assets/logo.svg" alt="AI Conf Asia logo" loading="lazy"></figure>
-          <div><span>Logo · SVG</span><a href="../assets/logo.svg" download="ai-conf-asia-logo.svg">Download</a></div>
-        </div>
-        <div class="pk-asset notch-box">
-          <figure><img src="../assets/logo-static.svg" alt="AI Conf Asia logo, static" loading="lazy"></figure>
-          <div><span>Logo, static · SVG</span><a href="../assets/logo-static.svg" download="ai-conf-asia-logo-static.svg">Download</a></div>
-        </div>
-        <div class="pk-asset notch-box">
-          <figure class="is-blue"><img src="../assets/logo-white.svg" alt="AI Conf Asia logo, all white" loading="lazy"></figure>
-          <div><span>Logo, white · SVG</span><a href="../assets/logo-white.svg" download="ai-conf-asia-logo-white.svg">Download</a></div>
-        </div>
-        <div class="pk-asset notch-box">
-          <figure class="is-photo"><img src="../aiconf.jpg" alt="AI Conf Asia 2027 share image" loading="lazy"></figure>
-          <div><span>Share image · 1200×630 JPG</span><a href="../aiconf.jpg" download="ai-conf-asia-2027.jpg">Download</a></div>
-        </div>
+    <!-- 2026 highlights -->
+    <section class="pk-sec" aria-labelledby="pk-numbers">
+      <p class="pk-kicker">Track record</p>
+      <h2 id="pk-numbers">AI Conf 2026 in numbers</h2>
+      <div class="pk-stats">
+        <div class="pk-stat notch-box"><b>450+</b><span>attendees at the 2026 conference</span></div>
+        <div class="pk-stat notch-box"><b>10 days</b><span>before the event, tickets sold out</span></div>
+        <div class="pk-stat notch-box"><b>100+</b><span>Nepali companies represented</span></div>
+        <div class="pk-stat notch-box"><b>300K+</b><span>social media views across our channels</span></div>
+        <div class="pk-stat notch-box"><b>10+</b><span>speakers sharing practical experience</span></div>
       </div>
     </section>
 
@@ -308,6 +393,19 @@ Last year&rsquo;s edition brought together 450+ people from 100+ companies and s
           setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 1600);
         });
       });
+    });
+
+    document.getElementById('pk-copy-embed').addEventListener('click', async function () {
+      var code = document.getElementById('pk-logo-embed');
+      var status = document.getElementById('pk-embed-status');
+      try {
+        await navigator.clipboard.writeText(code.value);
+        status.textContent = 'Embed code copied.';
+      } catch (error) {
+        code.focus();
+        code.select();
+        status.textContent = 'Code selected. Copy it with your device’s copy command.';
+      }
     });
 
     /* ---- Flyer sharing: X and LinkedIn take the post text in the URL; Instagram gets the file plus a copied caption ---- */
