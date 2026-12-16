@@ -1890,7 +1890,10 @@ main > .section.venue { padding-top: clamp(56px, 6vw, 88px); padding-bottom: cla
    12. TICKETS
    -------------------------------------------------------------------------- */
 .tickets { background: var(--bg-raise); }
-main > .section.tickets { padding-top: clamp(32px, 4vw, 56px); }
+main > .section.tickets {
+  padding-top: clamp(32px, 4vw, 56px);
+  padding-bottom: clamp(24px, 3vw, 40px);
+}
 .tickets__grid {
   display: grid;
   gap: 22px;
