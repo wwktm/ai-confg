@@ -1194,6 +1194,10 @@
           <blockquote class="speaker-dialog__quote">
             <span aria-hidden="true">&ldquo;</span>
             <p id="speaker-dialog-quote"></p>
+            <div class="speaker-dialog__takeaways" id="speaker-dialog-takeaways" hidden>
+              <p class="speaker-dialog__takeaways-label">Attendee takeaways</p>
+              <ul id="speaker-dialog-takeaways-list"></ul>
+            </div>
           </blockquote>
           <a class="speaker-dialog__recap" href="https://youtu.be/fFNBykBRhTQ" target="_blank" rel="noopener noreferrer">Watch the AI Conf Asia 2026 recap <span aria-hidden="true">↗</span></a>
         </div>
@@ -1432,16 +1436,20 @@
 
       speakerData['anastasiia-2027'] = {
         name: 'Anastasiia Bykova',
-        role: 'Head of Product, Marketplace Quality & AI, Yango and Yandex Go',
+        role: 'Head of Product, Marketplace Quality & AI, Yango',
         image: 'assets/speakers/2027/anastasiia.webp',
         cutout: true,
         title: 'Turning Every Trip into Insight: Embedding AI on Both Sides of a Ride-Hailing Marketplace',
-        bio: 'Head of Product, Marketplace Quality & AI at Yango and Yandex Go, responsible for 25+ ride-hailing markets across MENA, CIS, Africa and LATAM. I have nearly seven years of experience building digital products across ride-hailing, fintech and marketplaces, and I drive AI adoption across teams, from LLM pipelines in production to AI agents that product managers build themselves. I’d love to share practical lessons with builders across Asia.',
-        quote: 'Across 12 countries, including Nepal, and around 10 million ride orders a day, we embedded AI into a ride-hailing marketplace to turn rider and driver calls and chats in many languages and dialects into a continuous flow of insights, hypotheses and new product features. An AI agent also explains each driver’s rating and suggests what to improve, so drivers grow their ratings and earnings while riders get cleaner cars and more punctual, courteous drivers. I’ll share how to build such an engine, how to handle dialects and personal data, and where a human adds the most value.',
+        bio: 'With 7+ years of experience across ride-hailing, marketplaces and fintech, she specialises in applied AI, product strategy and business growth. Her experience includes building AI/ML products, scaling digital services across international markets and launching new products. She previously worked in IT consulting at Deloitte and EY.',
+        quote: 'AI is moving from the edges of products into how they work day to day. Drawing on AI systems running in production, the session shows how rider feedback turns into signals that feed product decisions and how AI can help drivers understand their ratings.\n\nThe talk covers how to choose which AI features to build, evaluate model quality and measure the impact on the marketplace. It also explores what it takes to deploy AI across different markets: multilingual data, personal data protection, local service standards and quality checks for customer-facing features.',
+        takeaways: [
+          'How to identify AI opportunities on both sides of a marketplace',
+          'How to evaluate model quality and measure business impact',
+          'A practical checklist for embedding AI into products already running at scale'
+        ],
         accent: '#c1ff4c',
         companies: [
-          { mark: 'Y', name: 'Yango', url: 'https://yango.com' },
-          { mark: 'YG', name: 'Yandex Go' }
+          { mark: 'Y', name: 'Yango', url: 'https://yango.com' }
         ],
         links: []
       };
@@ -1640,6 +1648,15 @@
         document.getElementById('speaker-dialog-role').textContent = speaker.role;
         document.getElementById('speaker-dialog-bio').textContent = speaker.bio;
         document.getElementById('speaker-dialog-quote').textContent = speaker.quote;
+        var takeaways = speaker.takeaways || [];
+        var takeawayList = document.getElementById('speaker-dialog-takeaways-list');
+        takeawayList.replaceChildren();
+        takeaways.forEach(function (text) {
+          var li = document.createElement('li');
+          li.textContent = text;
+          takeawayList.appendChild(li);
+        });
+        document.getElementById('speaker-dialog-takeaways').hidden = takeaways.length === 0;
         document.getElementById('speaker-dialog-count').textContent = count;
         document.getElementById('speaker-dialog-progress').textContent = count;
         var activeCard = document.querySelector('[data-speaker="' + speakerOrder[activeSpeakerIndex] + '"]');
