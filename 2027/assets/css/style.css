@@ -613,7 +613,7 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
   transition: color var(--dur) var(--ease);
 }
 .nav__menu a:hover,
-.nav__menu a[aria-current="true"] { color: var(--lime); }
+.nav__menu a[aria-current="location"] { color: var(--lime); }
 /* small dot separator between items, as in the design */
 .nav__menu li + li::before {
   content: '';
@@ -652,6 +652,7 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
   color: var(--text-muted);
 }
 .nav__drawer a:hover { color: var(--cyan); }
+.nav__drawer a[aria-current="location"] { color: var(--lime); }
 
 @media (min-width: 1000px) {
   .nav__menu { display: flex; }

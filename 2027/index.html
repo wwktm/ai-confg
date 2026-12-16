@@ -382,32 +382,44 @@
             <figcaption>AI Conf Asia · 2026</figcaption>
           </figure>
           <figure class="glimpse">
-            <img src="assets/img/community/wwktm-community.webp" alt="The Web Weekend Kathmandu community" width="640" height="360" loading="lazy" decoding="async">
-            <figcaption>wwktm community</figcaption>
-          </figure>
-          <figure class="glimpse">
-            <img src="assets/img/aiconf-2026.webp" alt="AI Conf Asia 2026 — Kathmandu" width="850" height="510" loading="lazy" decoding="async">
-            <figcaption>Kathmandu · 2026</figcaption>
+            <img src="https://substackcdn.com/image/fetch/$s_!klYn!,w_768,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7c8e08f7-56ed-44af-a997-3cecaa435466_4032x3024.jpeg" alt="Conference audience facing the main stage at AI Conf 2026" width="768" height="576" loading="lazy" decoding="async">
+            <figcaption>Conference hall · 2026</figcaption>
           </figure>
           <figure class="glimpse">
             <img src="assets/img/community/wwktm-2018-ai-talk.webp" alt="A talk on AI at Web Weekend Kathmandu 2018" width="640" height="427" loading="lazy" decoding="async">
             <figcaption>AI talks · 2018</figcaption>
           </figure>
           <figure class="glimpse">
-            <img src="assets/img/aiconf-2026-mark.webp" alt="The AI Conf Asia mark on screen at AI Conf Asia 2026" width="344" height="344" loading="lazy" decoding="async">
-            <figcaption>On stage · 2026</figcaption>
+            <img src="assets/press/ai-conf-2026-networking.webp" alt="AI Conf 2026 attendees in conversation in the sunlit lobby" width="1200" height="801" loading="lazy" decoding="async">
+            <figcaption>Between talks · 2026</figcaption>
           </figure>
           <figure class="glimpse">
-            <img src="assets/img/community/wwktm-meetup.webp" alt="A Tech Kura Kani community meetup" width="640" height="480" loading="lazy" decoding="async">
-            <figcaption>Community meetups</figcaption>
+            <img src="assets/img/community/barcamp-2024.webp" alt="The community at BarCamp Kathmandu 2024" width="640" height="427" loading="lazy" decoding="async">
+            <figcaption>BarCamp · 2024</figcaption>
+          </figure>
+          <figure class="glimpse">
+            <img src="https://substackcdn.com/image/fetch/$s_!TqiK!,w_768,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe99aea7a-aba3-4f7f-9268-f877bfb5873f_3936x2624.jpeg" alt="People seated in the audience during an AI Conf 2026 session" width="768" height="512" loading="lazy" decoding="async">
+            <figcaption>Session audience · 2026</figcaption>
           </figure>
           <figure class="glimpse">
             <img src="assets/img/community/wwktm-devtools-talk.webp" alt="A talk on developer tools and CSS" width="640" height="427" loading="lazy" decoding="async">
             <figcaption>Builder stories · 2019</figcaption>
           </figure>
           <figure class="glimpse">
-            <img src="assets/img/community/barcamp-2024.webp" alt="The community at BarCamp Kathmandu 2024" width="640" height="427" loading="lazy" decoding="async">
-            <figcaption>BarCamp · 2024</figcaption>
+            <img src="https://substackcdn.com/image/fetch/$s_!rZpX!,w_768,c_limit,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F26fe17f1-5b01-4d1a-aa43-b3fb219e6e3c_4032x3024.jpeg" alt="Attendees talking in the lobby at AI Conf 2026" width="768" height="576" loading="lazy" decoding="async">
+            <figcaption>Attendees · 2026</figcaption>
+          </figure>
+          <figure class="glimpse">
+            <img src="assets/img/community/wwktm-meetup.webp" alt="A Tech Kura Kani community meetup" width="640" height="480" loading="lazy" decoding="async">
+            <figcaption>Community meetups</figcaption>
+          </figure>
+          <figure class="glimpse">
+            <img src="assets/press/ai-conf-2026-conference-wall.webp" alt="Attendees gathered in front of the AI Conf conference wall" width="1200" height="800" loading="lazy" decoding="async">
+            <figcaption>Conference wall · 2026</figcaption>
+          </figure>
+          <figure class="glimpse">
+            <img src="assets/img/community/wwktm-community.webp" alt="The Web Weekend Kathmandu community" width="640" height="360" loading="lazy" decoding="async">
+            <figcaption>wwktm community</figcaption>
           </figure>
         </div>
       </div>
@@ -2209,24 +2221,33 @@
         updateProgress();
         window.addEventListener('scroll', updateProgress, { passive: true });
 
-        var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav__menu a[href^="#"]'));
-        var sections = navLinks.map(function (link) {
-          return { link: link, section: document.querySelector(link.getAttribute('href')) };
-        }).filter(function (item) { return item.section; });
+        var navGroups = Array.from(document.querySelectorAll('.nav__menu, .nav__drawer'), function (menu) {
+          return Array.from(menu.querySelectorAll('a[href^="#"]'), function (link) {
+            var target = document.getElementById(link.hash.slice(1));
+            // The ticket link jumps to pricing, but the whole ticket section owns its nav state.
+            if (target && link.hash === '#tickets') target = target.closest('section') || target;
+            return { link: link, target: target };
+          }).filter(function (item) { return item.target; });
+        });
         var updateActiveNav = function () {
-          var activationLine = window.scrollY + Math.min(window.innerHeight * .35, 320);
-          var active = null;
+          var activationLine = Math.min(window.innerHeight * .35, 320);
+          navGroups.forEach(function (items) {
+            var active = null;
+            items.forEach(function (item) {
+              if (item.target.getBoundingClientRect().top <= activationLine) active = item;
+            });
+            if (active === items[items.length - 1] && active.target.getBoundingClientRect().bottom <= activationLine) active = null;
 
-          sections.forEach(function (item) {
-            if (item.section.offsetTop <= activationLine) active = item;
+            items.forEach(function (item) {
+              if (item === active) item.link.setAttribute('aria-current', 'location');
+              else if (item.link.hasAttribute('aria-current')) item.link.removeAttribute('aria-current');
+            });
           });
-
-          sections.forEach(function (item) { item.link.removeAttribute('aria-current'); });
-          if (active) active.link.setAttribute('aria-current', 'true');
         };
         updateActiveNav();
         window.addEventListener('scroll', updateActiveNav, { passive: true });
         window.addEventListener('resize', updateActiveNav);
+        window.addEventListener('load', updateActiveNav);
       })();
 
       /* ---- one FAQ panel open at a time ---- */
