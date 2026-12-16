@@ -2265,7 +2265,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 .faq__intro .lede { margin-top: 1.1rem; max-width: 26rem; }
 .faq__intro .btn { margin-top: 1.9rem; }
 
-.faq__list { display: grid; gap: 16px; }
+.faq__list { display: grid; gap: 16px; overflow-anchor: none; }
 .faq__item {
   --n: clamp(7px, 3%, 18px);
   --fill: transparent;
@@ -2315,7 +2315,9 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   height: 2px;
   margin-top: -1px;
   background: currentColor;
-  transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq__sign::after { transition: transform 200ms var(--ease), opacity 200ms var(--ease); }
 }
 .faq__sign::after { transform: rotate(90deg); }
 .faq__item[open] .faq__sign::after { transform: rotate(0); opacity: 0; }
