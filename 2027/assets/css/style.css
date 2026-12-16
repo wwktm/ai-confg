@@ -72,11 +72,11 @@
   --body:    'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --pixel:   'Silkscreen', 'Courier New', ui-monospace, monospace;
 
-  --section-y: 84px;
+  --section-y: clamp(48px, 5vw, 72px);
 }
 
 @media (min-width: 768px) {
-  :root { --gutter: 40px; --section-y: 120px; }
+  :root { --gutter: 40px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -338,15 +338,8 @@ h3.display {
 }
 
 .section { position: relative; padding-block: var(--section-y); }
-.section--tight { padding-block: 96px; }
 main > .section > .shell,
 main > .intro-band > .shell { position: relative; z-index: 1; }
-@media (min-width: 768px) {
-  main > .section + .section { padding-top: clamp(96px, 9vw, 132px); }
-  main > .section + .section.cta,
-  main > .section.cta + .section { padding-top: 0; }
-  main > .section + .section.section--tight { padding-top: 128px; }
-}
 
 .section-head { text-align: center; }
 .section-head h2 { margin-top: 1.2rem; }
@@ -962,7 +955,7 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
 /* --------------------------------------------------------------------------
    9. COMMUNITY SHAPES
    -------------------------------------------------------------------------- */
-.community { background: var(--bg); padding-block: clamp(64px, 8vw, 104px); overflow: hidden; }
+.community { background: var(--bg-raise); overflow: hidden; }
 .community__head { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
 .community__head .label { margin-bottom: 1rem; }
 .community__head p { max-width: 38rem; margin-top: 1rem; color: var(--text-muted); line-height: 1.7; }
@@ -1697,7 +1690,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 /* --------------------------------------------------------------------------
    11C. SCHEDULE
    -------------------------------------------------------------------------- */
-.itinerary { background: #070910; padding-bottom: clamp(40px, 4vw, 56px); }
+.itinerary { background: var(--bg-raise); }
 .itinerary__head {
   display: grid;
   gap: 1.5rem;
@@ -1847,8 +1840,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 /* --------------------------------------------------------------------------
    11D. VENUE
    -------------------------------------------------------------------------- */
-.venue { background: #070910; }
-main > .section.venue { padding-top: clamp(56px, 6vw, 88px); padding-bottom: clamp(24px, 3vw, 40px); }
+.venue { background: var(--bg); }
 .venue__grid { display: grid; gap: 2.5rem; align-items: center; }
 .venue__media { aspect-ratio: 16 / 9; margin: 0; }
 .venue__body h2 { margin-top: 1rem; }
@@ -1890,10 +1882,6 @@ main > .section.venue { padding-top: clamp(56px, 6vw, 88px); padding-bottom: cla
    12. TICKETS
    -------------------------------------------------------------------------- */
 .tickets { background: var(--bg-raise); }
-main > .section.tickets {
-  padding-top: clamp(32px, 4vw, 56px);
-  padding-bottom: clamp(24px, 3vw, 40px);
-}
 .tickets__grid {
   display: grid;
   gap: 22px;
@@ -2075,9 +2063,10 @@ main > .section.tickets {
 .attendee-companies__list li {
   --n: 4px;
   --stroke: transparent;
+  --fill: #151922;
   padding: 6px 12px;
   max-width: 100%;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, .72);
   overflow-wrap: anywhere;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -2244,7 +2233,7 @@ main > .section.tickets {
 /* --------------------------------------------------------------------------
    14. FAQ
    -------------------------------------------------------------------------- */
-.faq { background: var(--bg); }
+.faq { background: var(--bg-raise); }
 .faq__layout { display: grid; gap: 40px; align-items: start; }
 @media (min-width: 980px) {
   .faq__layout { grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); gap: 60px; }
@@ -2321,6 +2310,7 @@ main > .section.tickets {
    15. CTA BANNER
    -------------------------------------------------------------------------- */
 .cta { background: var(--bg); padding-block: 0; }
+#updates { background: var(--bg-raise); }
 .cta__box {
   --n: clamp(14px, 5%, 34px);
   --fill: var(--violet-2);
@@ -2762,7 +2752,6 @@ main > .section.tickets {
 @media (max-width: 700px) {
   :root {
     --gutter: 18px;
-    --section-y: 72px;
   }
 
   html { scroll-padding-top: 78px; }
@@ -2848,7 +2837,6 @@ main > .section.tickets {
   .quotes { margin-top: 42px; }
   .quote { width: min(82vw, 310px); padding-inline: 1rem; }
 
-  .community { padding-block: 56px 50px; }
   .community__head { margin-bottom: 1.75rem; }
   .glimpse { height: clamp(190px, 52vw, 250px); }
   .community__head h2 br { display: none; }
