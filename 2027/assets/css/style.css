@@ -2188,6 +2188,8 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 }
 
 .sponsor-cell--silver img { max-height: 36px; }
+/* wide wordmarks would otherwise fill the whole cell */
+.sponsor-cell img.sponsor-cell__logo--wide { max-width: 76%; }
 
 /* label above a row of logos, e.g. Supporters */
 .sponsor-tier {
