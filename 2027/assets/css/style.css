@@ -959,7 +959,7 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
 .community { background: var(--bg-raise); overflow: hidden; }
 .community__head { max-width: 52rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
 .community__head .label { margin-bottom: 1rem; }
-.community__head p { max-width: 38rem; margin-top: 1rem; color: var(--text-muted); line-height: 1.7; }
+.community__head p { margin-top: 1rem; color: var(--text-muted); line-height: 1.7; }
 .glimpses {
   position: relative;
   overflow-x: auto;
