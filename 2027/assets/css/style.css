@@ -1187,36 +1187,19 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
 }
 
 .discussion {
-  margin-top: clamp(3rem, 6vw, 5rem);
-  padding-block: clamp(2rem, 4vw, 3rem);
-  border-block: 1px solid rgba(255,255,255,.14);
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
 }
 
 .discussion h3 {
-  margin-top: 1rem;
-  max-width: 34ch;
+  flex: 1 1 28rem;
   font-family: var(--display);
-  font-size: clamp(1.6rem, 3vw, 2.6rem);
-  line-height: 1.15;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+  line-height: 1.25;
   text-wrap: balance;
-}
-
-.discussion__people {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 3vw, 3rem);
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
-  text-align: center;
-}
-
-.discussion__people .speaker__photo {
-  aspect-ratio: 470 / 535;
-}
-
-@media (min-width: 800px) {
-  .discussion__people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .event-host .label { margin-top: .85rem; }
