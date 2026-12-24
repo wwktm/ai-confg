@@ -1030,20 +1030,30 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
 
 /* current lineup and call-for-speakers note */
 .speakers-hub__row {
-  display: grid; gap: 2.5rem;
+  --speaker-column-gap: 2.5rem;
+  --speaker-card-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2.5rem var(--speaker-column-gap);
   margin-top: clamp(2.5rem,5vw,4rem);
-  align-items: start;
 }
-/* Four speakers per row on desktop, two on tablets. */
+.speakers-hub__row > .speaker { flex: 0 0 var(--speaker-card-width); min-width: 0; }
+/* Four speakers per row on desktop, two on tablets. Incomplete rows stay centered. */
 @media (min-width: 620px) {
-  .speakers-hub__row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .speakers-hub__row { --speaker-card-width: calc((100% - var(--speaker-column-gap)) / 2); }
 }
 @media (min-width: 940px) {
-  .speakers-hub__row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 3rem); }
+  .speakers-hub__row {
+    --speaker-column-gap: clamp(1rem, 3vw, 3rem);
+    --speaker-card-width: calc((100% - 3 * var(--speaker-column-gap)) / 4);
+    row-gap: 2.5rem;
+  }
 }
 /* unconfirmed speaker: card stays in markup as the template, apply panel spans the row */
 .speaker-teaser[hidden] { display: none; }
-.speaker-teaser[hidden] + .apply-panel { grid-column: 1 / -1; }
+.speaker-teaser[hidden] + .apply-panel { flex: 0 0 100%; }
 
 /* Fill spare columns only; announcements aren't a loading task. */
 .speaker-teaser--pending { display: none; text-align: center; }
@@ -1186,16 +1196,39 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
   .apply-panel__facts { grid-template-columns: 1fr; }
 }
 
+.discussion-panel {
+  --n: 12px;
+  --fill: #090c13;
+  --stroke: rgb(255 255 255 / 6%);
+  flex: 0 0 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  margin-top: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+}
+@media (min-width: 940px) {
+  .discussion-panel { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .discussion {
   grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .75rem 1.25rem;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: .75rem;
+}
+
+.discussion__eyebrow {
+  color: var(--text-muted);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 
 .discussion h3 {
-  flex: 1 1 28rem;
   font-family: var(--display);
   font-size: clamp(1.15rem, 2vw, 1.6rem);
   line-height: 1.25;
@@ -1224,63 +1257,8 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
 .speaker-teaser--announced { border: 0; background: transparent; padding: 0; min-height: 0; }
 .speaker-teaser--announced .speaker__year { color: var(--lime); }
 .speaker-teaser--announced .speaker__name { font-size: 1.05rem; }
-.speaker-teaser--announced .speaker__role { min-height: 2.6em; font-size: .86rem; }
-.speaker-teaser--announced .speaker__open {
-  border-color: rgba(193,255,76,.5);
-}
-.speaker-teaser--announced.speaker:hover .speaker__open {
-  background: var(--lime);
-  color: #101507;
-  transform: none;
-}
-.speaker__trigger.has-cursor-cta:not(:focus-visible) .speaker__open {
-  opacity: 0;
-}
-.speaker__open.speaker-cursor-cta {
-  position: fixed;
-  inset: 0 auto auto 0;
-  z-index: 90;
-  margin: 0;
-  pointer-events: none;
-  white-space: nowrap;
-  border-color: var(--lime);
-  background: var(--lime);
-  color: #101507;
-  opacity: 0;
-  transition: opacity 160ms var(--ease);
-}
-.speaker__open.speaker-cursor-cta.is-visible { opacity: 1; }
-/* chip that names the talk instead of a generic call to action */
-.speaker__open.speaker-cursor-cta--talk {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .3rem;
-  max-width: 280px;
-  padding: .6rem .8rem .65rem;
-  border-color: rgba(193,255,76,.55);
-  background: rgba(6,9,16,.94);
-  color: #fff;
-  box-shadow: 0 10px 30px rgba(0,0,0,.45);
-  white-space: normal;
-  text-transform: none;
-  letter-spacing: 0;
-}
-.speaker-cursor-cta__k {
-  font-family: var(--pixel);
-  font-size: .55rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--lime);
-}
-.speaker-cursor-cta__t {
-  font-family: var(--body);
-  font-size: .86rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-@media (prefers-reduced-motion: reduce) {
-  .speaker__open.speaker-cursor-cta { transition: none; }
-}
+.speaker-teaser--announced .speaker__role { min-height: 2.6em; font-size: .86rem; text-wrap: balance; }
+.speaker-teaser--announced .speaker__open { display: none; }
 .speaker__year { display: inline-block; margin-top: 1.1rem; color: var(--violet-2); font-family: var(--pixel); font-size: .58rem; letter-spacing: .08em; }
 .speaker__year + .speaker__name { margin-top: .45rem; }
 .speakers-grid {
@@ -1296,9 +1274,28 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
     gap: 56px 42px;
   }
 }
-.speakers-grid--past { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
-@media (min-width:620px) { .speakers-grid--past { grid-template-columns:repeat(7,minmax(0,1fr)); gap:28px; } }
-@media (min-width:1080px) { .speakers-grid--past { grid-template-columns:repeat(10,minmax(0,1fr)); gap:32px 30px; } }
+.speakers-grid--past {
+  --past-column-gap: 24px;
+  --past-card-width: calc((100% - 3 * var(--past-column-gap)) / 4);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--past-column-gap);
+}
+.speakers-grid--past > .speaker { flex: 0 0 var(--past-card-width); min-width: 0; }
+@media (min-width:620px) {
+  .speakers-grid--past {
+    --past-column-gap: 28px;
+    --past-card-width: calc((100% - 6 * var(--past-column-gap)) / 7);
+  }
+}
+@media (min-width:1080px) {
+  .speakers-grid--past {
+    --past-column-gap: 30px;
+    --past-card-width: calc((100% - 10 * var(--past-column-gap)) / 11);
+    row-gap: 32px;
+  }
+}
 .speakers-grid--past .speaker__dashes,
 .speakers-grid--past .speaker__year,
 .speakers-grid--past .speaker__name,
@@ -2924,7 +2921,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   }
   .speaker-filters::-webkit-scrollbar { display: none; }
   .speaker-filter { flex: 0 0 auto; min-height: 44px; }
-  .speakers-grid--past { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .speakers-grid--past { --past-column-gap: 14px; }
   .speakers-grid--past .speaker__trigger::after { display: none; }
 
   .sessions { margin-top: 34px; gap: 16px; }
