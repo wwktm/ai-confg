@@ -1235,7 +1235,7 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
   text-wrap: balance;
 }
 
-.event-host .label { margin-top: .85rem; }
+.event-host .label { margin-bottom: .85rem; }
 
 /* 3. previous speakers */
 .past-speakers { margin-top: clamp(3rem,6vw,5rem); }
