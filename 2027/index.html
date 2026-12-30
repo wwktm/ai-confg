@@ -1108,6 +1108,7 @@
             <li class="notch-box">Hamro Bazar</li>
             <li class="notch-box">Harvest Moon</li>
             <li class="notch-box">HCL Technologies</li>
+            <li class="notch-box">Heubert</li>
             <li class="notch-box">HimaLogic</li>
             <li class="notch-box">Honeycomb AI</li>
             <li class="notch-box">HuSig</li>
@@ -1119,6 +1120,7 @@
             <li class="notch-box">Jsper</li>
             <li class="notch-box">Kathmandu University</li>
             <li class="notch-box">Lalitpur Engineering College</li>
+            <li class="notch-box">Licel</li>
             <li class="notch-box">Maitiri Technologies</li>
             <li class="notch-box">Major League Hacking</li>
             <li class="notch-box">Make KTM (A &amp; G Tech)</li>
@@ -1156,13 +1158,20 @@
           </ul>
           <script>
             (() => {
-              const list = document.querySelector('.attendee-companies__list');
-              const companies = Array.from(list.children);
-              for (let i = companies.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [companies[i], companies[j]] = [companies[j], companies[i]];
+              function shuffle(list, first = 0) {
+                const items = Array.from(list.children);
+                for (let i = items.length - 1; i > first; i--) {
+                  const j = first + Math.floor(Math.random() * (i - first + 1));
+                  [items[i], items[j]] = [items[j], items[i]];
+                }
+                list.replaceChildren(...items);
               }
-              list.replaceChildren(...companies);
+              shuffle(document.querySelector('.attendee-companies__list'));
+              document.addEventListener('DOMContentLoaded', () => {
+                shuffle(document.querySelector('.sponsor-grid--silver'));
+                // Keep Designer Duo in the first slot.
+                shuffle(document.querySelector('[aria-labelledby="sponsor-supporters-tier"]'), 1);
+              });
             })();
           </script>
         </section>
@@ -1181,18 +1190,15 @@
             </a>
           </div>
 
-          <!-- Replace an open slot with the sponsor’s linked logo once confirmed. -->
-          <div class="sponsor-feature sponsor-slot notch-box"><span class="sponsor-slot__label">Title Sponsor</span></div>
+          <div class="sponsor-grid sponsor-grid--gold" role="group" aria-labelledby="sponsor-gold-tier">
+            <h3 class="sponsor-tier" id="sponsor-gold-tier">Gold Sponsors</h3>
+            <a class="sponsor-cell sponsor-cell--round notch-box" href="https://harvestmoongroup.com/" target="_blank" rel="noopener noreferrer">
+              <img src="assets/sponsors/harvest-moon.webp" alt="Harvest Moon" width="224" height="224" loading="lazy">
+              <span class="sponsor-cell__tag">Travel Partner</span>
+            </a>
+          </div>
         </div>
 
-        <div class="sponsor-grid sponsor-grid--gold" role="group" aria-label="Gold sponsors">
-          <a class="sponsor-cell sponsor-cell--round notch-box" href="https://harvestmoongroup.com/" target="_blank" rel="noopener noreferrer">
-            <img src="assets/sponsors/harvest-moon.webp" alt="Harvest Moon" width="224" height="224" loading="lazy">
-            <span class="sponsor-cell__tag">Travel Partner</span>
-          </a>
-          <div class="sponsor-cell sponsor-slot notch-box"><span class="sponsor-slot__label">Gold Sponsor</span></div>
-          <div class="sponsor-cell sponsor-slot notch-box"><span class="sponsor-slot__label">Gold Sponsor</span></div>
-        </div>
         <h3 class="sponsor-tier sponsor-tier--silver" id="sponsor-silver-tier">Silver Sponsors</h3>
         <div class="sponsor-grid sponsor-grid--silver" role="group" aria-labelledby="sponsor-silver-tier">
           <a class="sponsor-cell sponsor-cell--silver notch-box" href="https://www.securitypalhq.com/" target="_blank" rel="noopener noreferrer">
@@ -1207,7 +1213,6 @@
           <a class="sponsor-cell sponsor-cell--silver notch-box" href="https://www.sunnydata.ai/" target="_blank" rel="noopener noreferrer">
             <img src="assets/sponsors/sunnydata.svg" alt="SunnyData" width="481" height="108" loading="lazy">
           </a>
-          <div class="sponsor-cell sponsor-cell--silver sponsor-slot notch-box"><span class="sponsor-slot__label">Silver Sponsor</span></div>
         </div>
 
         <h3 class="sponsor-tier" id="sponsor-supporters-tier">Supporters</h3>
