@@ -1866,6 +1866,22 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 .venue { background: var(--bg); }
 .venue__grid { display: grid; gap: 2.5rem; align-items: center; }
 .venue__media { aspect-ratio: 16 / 9; margin: 0; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .venue__media img { transition: transform .55s var(--ease); }
+  .venue__media:hover img { transform: scale(1.04); }
+  .venue__media:hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(174deg, transparent 38%, rgba(78, 246, 221, .18) 50%, transparent 62%);
+    animation: venue-shimmer .9s ease-in-out forwards;
+  }
+  @keyframes venue-shimmer {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(100%); }
+  }
+}
 .venue__body h2 { margin-top: 1rem; }
 .venue__brand {
   margin-top: .6rem;
@@ -2022,6 +2038,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 .tickets__note strong { color: var(--text); }
 
 .attendee-companies {
+  scroll-margin-top: 80px;
   margin-top: 20px;
   padding-top: clamp(24px, 4vw, 40px);
   border-top: 1px solid var(--line);
@@ -2044,7 +2061,70 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   list-style: none;
   font-size: .875rem;
 }
+.attendee-companies__list a { color: inherit; text-decoration: none; }
+.attendee-companies__list a::after { content: ''; position: absolute; inset: 0; }
+.attendee-companies__list li:has(a:focus-visible) { --stroke: var(--lime); }
+.company-copy-notices {
+  position: fixed;
+  z-index: 1000;
+  top: calc(16px + env(safe-area-inset-top));
+  right: calc(16px + env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.company-copy-toast {
+  margin-bottom: 6px;
+  padding: 10px 16px;
+  background: #000;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+  font: 500 .6875rem/1.4 system-ui, sans-serif;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .company-copy-toast {
+    animation: copy-notice-in 160ms ease-out, copy-notice-out 200ms ease-in 1.6s forwards;
+  }
+  @keyframes copy-notice-in {
+    from { opacity: 0; transform: translateY(-4px); }
+  }
+  @keyframes copy-notice-out {
+    to { opacity: 0; transform: translateY(-4px); margin-bottom: calc(-1.4em - 22px); }
+  }
+}
+.attendee-companies__list li:target {
+  scroll-margin-top: 40vh;
+  --fill: #1b221a;
+  --stroke: rgba(201, 242, 77, .12);
+  color: #e1ebcd;
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .attendee-companies__list li:target::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(174deg, transparent 38%, rgba(78, 246, 221, .18) 50%, transparent 62%);
+    animation: shimmer-scan 4s ease-in-out infinite;
+  }
+  @keyframes shimmer-scan {
+    0% { transform: translateY(-100%); }
+    25%, 100% { transform: translateY(100%); }
+  }
+  .attendee-companies__list li:target a {
+    animation: company-name-glow 3.6s ease-in-out infinite;
+  }
+  @keyframes company-name-glow {
+    0%, 100% { color: #e1ebcd; }
+    50% { color: #c9f24d; text-shadow: 0 0 8px rgba(201, 242, 77, .18); }
+  }
+}
 .attendee-companies__list li {
+  position: relative;
   --n: 4px;
   --stroke: transparent;
   --fill: #151922;
@@ -2054,7 +2134,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   overflow-wrap: anywhere;
 }
 @media (hover: hover) and (pointer: fine) {
-  .attendee-companies__list li:hover {
+  .attendee-companies__list li:not(:target):hover {
     --stroke: rgba(201, 242, 77, .2);
     color: #fff;
     box-shadow: inset 0 0 0 40px rgba(201, 242, 77, .09);

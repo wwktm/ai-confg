@@ -981,13 +981,13 @@
     <!-- ============================== VENUE ============================== -->
     <section class="section venue" id="venue" aria-labelledby="venue-title">
       <div class="shell venue__grid">
-        <figure class="venue__media media-frame mask-1">
+        <a class="venue__media media-frame mask-1" href="https://www.google.com/maps/search/?api=1&amp;query=The+Soaltee+Kathmandu%2C+Autograph+Collection" target="_blank" rel="noopener noreferrer" aria-label="Get directions to The Soaltee Kathmandu on Google Maps (opens in a new tab)">
           <img src="assets/img/venue/soaltee-kathmandu.webp"
                srcset="assets/img/venue/soaltee-kathmandu-800.webp 800w, assets/img/venue/soaltee-kathmandu.webp 1336w"
                sizes="(min-width: 960px) 56vw, 100vw"
                alt="The entrance of The Soaltee Kathmandu at dusk, with its lit facade and fountain"
                width="1336" height="751" loading="lazy" decoding="async">
-        </figure>
+        </a>
         <div class="venue__body">
           <span class="label label--lime">Venue</span>
           <h2 class="display" id="venue-title">The Soaltee Kathmandu</h2>
@@ -1068,7 +1068,7 @@
         <!-- Shared payment instructions; tier-specific billing and dinner access stay in the cards. -->
         <p class="tickets__note"><strong>Payment:</strong> Pay in NPR via Fonepay. For international USD payments, register first and we&rsquo;ll contact you to arrange payment. Your ticket is confirmed once payment is verified.</p>
 
-        <section class="attendee-companies" aria-labelledby="attendee-companies-title">
+        <section id="attending" class="attendee-companies" aria-labelledby="attendee-companies-title">
           <h3 class="display" id="attendee-companies-title">Who&rsquo;s Attending?</h3>
           <ul class="attendee-companies__list" role="list" aria-label="Companies represented at AI Conf Asia 2027">
             <li class="notch-box">Amnaya Tech &amp; Research</li>
@@ -1166,7 +1166,54 @@
                 }
                 list.replaceChildren(...items);
               }
-              shuffle(document.querySelector('.attendee-companies__list'));
+              const list = document.querySelector('.attendee-companies__list');
+              const notices = document.createElement('div');
+              notices.className = 'company-copy-notices';
+              notices.setAttribute('role', 'log');
+              notices.setAttribute('aria-label', 'Copy notifications');
+              document.body.append(notices);
+
+              function showCopyNotice() {
+                const toast = document.createElement('div');
+                toast.className = 'company-copy-toast';
+                toast.textContent = 'Link copied!';
+                notices.append(toast);
+                if (notices.childElementCount > 4) notices.firstElementChild.remove();
+                setTimeout(() => toast.remove(), 1800);
+              }
+              const url = new URL(location.href);
+              const legacyCompany = url.searchParams.get('company');
+              for (const item of list.children) {
+                const name = item.textContent.trim();
+                const code = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+                const link = document.createElement('a');
+                item.id = code;
+                link.href = location.pathname + '#' + code;
+                link.textContent = name;
+                link.setAttribute('aria-label', 'Copy share link for ' + name);
+                item.replaceChildren(link);
+                link.addEventListener('click', async event => {
+                  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  try {
+                    await navigator.clipboard.writeText(link.href);
+                    showCopyNotice();
+                  } catch {
+                    window.prompt('Copy the link for ' + name, link.href);
+                  }
+                });
+              }
+              shuffle(list);
+              if (legacyCompany && list.contains(document.getElementById(legacyCompany))) {
+                url.searchParams.delete('company');
+                url.hash = legacyCompany;
+                history.replaceState(history.state, '', url);
+              }
+              window.addEventListener('pageshow', () => {
+                requestAnimationFrame(() => {
+                  list.querySelector('li:target')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+                });
+              }, { once: true });
               document.addEventListener('DOMContentLoaded', () => {
                 shuffle(document.querySelector('.sponsor-grid--silver'));
                 // Keep Designer Duo in the first slot.
