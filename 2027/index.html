@@ -1077,6 +1077,7 @@
             <li class="notch-box">Awesome Motive</li>
             <li class="notch-box">Bajra Technologies</li>
             <li class="notch-box">Build Change</li>
+            <li class="notch-box">Careboarding</li>
             <li class="notch-box">Chordpedia</li>
             <li class="notch-box">CloudFactory</li>
             <li class="notch-box">Cohere</li>
@@ -1088,38 +1089,64 @@
             <li class="notch-box">Dotnp</li>
             <li class="notch-box">Ecom.tech</li>
             <li class="notch-box">ENPHO</li>
+            <li class="notch-box">eSewa Travels and Tours</li>
+            <li class="notch-box">eSewa</li>
+            <li class="notch-box">eXtensoData</li>
+            <li class="notch-box">F1Soft</li>
+            <li class="notch-box">Foneinsure</li>
+            <li class="notch-box">FoneNxt</li>
+            <li class="notch-box">Fonepay</li>
+            <li class="notch-box">Fonepoints</li>
             <li class="notch-box">Franchise Compass</li>
+            <li class="notch-box">Galli Maps</li>
             <li class="notch-box">Genese Solution</li>
             <li class="notch-box">Genesis Web Technology</li>
+            <li class="notch-box">GritFeat Solutions</li>
+            <li class="notch-box">Growcept</li>
             <li class="notch-box">Guardsix</li>
             <li class="notch-box">Gurkha Technology</li>
+            <li class="notch-box">Hamro Bazar</li>
             <li class="notch-box">Harvest Moon</li>
             <li class="notch-box">HCL Technologies</li>
             <li class="notch-box">HimaLogic</li>
             <li class="notch-box">Honeycomb AI</li>
-            <li class="notch-box">Husig</li>
+            <li class="notch-box">HuSig</li>
             <li class="notch-box">Illusio Solution</li>
+            <li class="notch-box">Inev Technology</li>
             <li class="notch-box">Jankari Tech</li>
             <li class="notch-box">Jobins</li>
             <li class="notch-box">Joplin</li>
+            <li class="notch-box">Jsper</li>
             <li class="notch-box">Kathmandu University</li>
             <li class="notch-box">Lalitpur Engineering College</li>
+            <li class="notch-box">Maitiri Technologies</li>
             <li class="notch-box">Major League Hacking</li>
             <li class="notch-box">Make KTM (A &amp; G Tech)</li>
             <li class="notch-box">Mandolly Tech</li>
+            <li class="notch-box">Namlo Technology</li>
+            <li class="notch-box">Noumenal</li>
             <li class="notch-box">One Loop Studio</li>
             <li class="notch-box">Plantura</li>
             <li class="notch-box">Prabhu Mahalaxmi Life Insurance</li>
             <li class="notch-box">Proshore</li>
             <li class="notch-box">Quickfox Technologies</li>
             <li class="notch-box">Rainlocal</li>
+            <li class="notch-box">SecureIQ</li>
             <li class="notch-box">SecurityPal</li>
+            <li class="notch-box">Sigma Software</li>
             <li class="notch-box">Source Code</li>
+            <li class="notch-box">StoryBirdie</li>
+            <li class="notch-box">SunnyData</li>
+            <li class="notch-box">Sustainable Solutions</li>
+            <li class="notch-box">Symbiosis Solutions</li>
             <li class="notch-box">Taatviks Tech</li>
             <li class="notch-box">Tangible Careers</li>
             <li class="notch-box">tapaScript</li>
+            <li class="notch-box">The App Development and Marketing Company</li>
             <li class="notch-box">Thxlab</li>
+            <li class="notch-box">Truemark</li>
             <li class="notch-box">U &amp; J Enterprises</li>
+            <li class="notch-box">Vidhypro</li>
             <li class="notch-box">Vynspire AI Labs</li>
             <li class="notch-box">WesionaryTEAM</li>
             <li class="notch-box">Wiseyak</li>
@@ -1127,6 +1154,17 @@
             <li class="notch-box">Yango</li>
             <li class="notch-box">ZeroTB</li>
           </ul>
+          <script>
+            (() => {
+              const list = document.querySelector('.attendee-companies__list');
+              const companies = Array.from(list.children);
+              for (let i = companies.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [companies[i], companies[j]] = [companies[j], companies[i]];
+              }
+              list.replaceChildren(...companies);
+            })();
+          </script>
         </section>
       </div>
     </section>
@@ -1163,8 +1201,12 @@
           <a class="sponsor-cell sponsor-cell--silver notch-box" href="https://bajratechnologies.com/" target="_blank" rel="noopener noreferrer">
             <img src="assets/sponsors/bajra.png" alt="Bajra Technologies" width="180" height="79" loading="lazy">
           </a>
-          <div class="sponsor-cell sponsor-cell--silver sponsor-slot notch-box"><span class="sponsor-slot__label">Silver Sponsor</span></div>
-          <div class="sponsor-cell sponsor-cell--silver sponsor-slot notch-box"><span class="sponsor-slot__label">Silver Sponsor</span></div>
+          <a class="sponsor-cell sponsor-cell--silver notch-box" href="https://ekantipur.com/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/sponsors/kantipur-neo.svg" alt="Kantipur Neo" width="365" height="100" loading="lazy">
+          </a>
+          <a class="sponsor-cell sponsor-cell--silver notch-box" href="https://www.sunnydata.ai/" target="_blank" rel="noopener noreferrer">
+            <img src="assets/sponsors/sunnydata.svg" alt="SunnyData" width="481" height="108" loading="lazy">
+          </a>
           <div class="sponsor-cell sponsor-cell--silver sponsor-slot notch-box"><span class="sponsor-slot__label">Silver Sponsor</span></div>
         </div>
 
@@ -1177,7 +1219,16 @@
           <a class="supporter" href="https://guardsix.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/guardsix.svg" alt="Guardsix" width="573" height="125" loading="lazy"></a>
           <a class="supporter supporter--white" href="https://www.jankaritech.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/jankaritech-white.svg" alt="JankariTech" width="85" height="22" loading="lazy"></a>
           <a class="supporter supporter--white supporter--proshore" href="https://proshore.eu/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/proshore.svg" alt="Proshore" width="220" height="22" loading="lazy"></a>
+          <a class="supporter supporter--white" href="https://careboarding.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/careboarding.svg" alt="Careboarding" width="593" height="191" loading="lazy"></a>
+          <a class="supporter supporter--white" href="https://abacusinsights.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/abacus-insights.png" alt="Abacus Insights" width="747" height="275" loading="lazy"></a>
+          <a class="supporter supporter--white" href="https://dpl.company/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/digital-product-labs.svg" alt="Digital Product Labs" width="120" height="54" loading="lazy"></a>
           <a class="supporter supporter--white supporter--joplin" href="https://joplinapp.org/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/joplin.svg" alt="Joplin" width="92" height="30" loading="lazy"></a>
+        </div>
+
+        <h3 class="sponsor-tier" id="media-partners-tier">Media Partners</h3>
+        <div class="supporters" role="group" aria-labelledby="media-partners-tier">
+          <a class="supporter" href="https://ekantipur.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/kantipur.svg" alt="Kantipur" width="365" height="114" loading="lazy"></a>
+          <a class="supporter supporter--post" href="https://kathmandupost.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/kathmandupost.svg" alt="The Kathmandu Post" width="365" height="51" loading="lazy"></a>
         </div>
 
       </div>

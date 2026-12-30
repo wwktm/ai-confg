@@ -1030,8 +1030,8 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
 
 /* current lineup and call-for-speakers note */
 .speakers-hub__row {
-  --speaker-column-gap: 2.5rem;
-  --speaker-card-width: 100%;
+  --speaker-column-gap: 1rem;
+  --speaker-card-width: calc((100% - var(--speaker-column-gap)) / 2);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1040,9 +1040,9 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
   margin-top: clamp(2.5rem,5vw,4rem);
 }
 .speakers-hub__row > .speaker { flex: 0 0 var(--speaker-card-width); min-width: 0; }
-/* Four speakers per row on desktop, two on tablets. Incomplete rows stay centered. */
+/* Two speakers per row on phones and tablets, four on desktop. */
 @media (min-width: 620px) {
-  .speakers-hub__row { --speaker-card-width: calc((100% - var(--speaker-column-gap)) / 2); }
+  .speakers-hub__row { --speaker-column-gap: 2.5rem; }
 }
 @media (min-width: 940px) {
   .speakers-hub__row {
@@ -1283,7 +1283,7 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
 }
 .speakers-grid--past {
   --past-column-gap: 24px;
-  --past-card-width: calc((100% - 3 * var(--past-column-gap)) / 4);
+  --past-card-width: calc((100% - 5 * var(--past-column-gap)) / 6);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -2028,6 +2028,10 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   text-align: center;
 }
 .attendee-companies__list:last-child { margin-bottom: 0; }
+@media (max-width: 699px) {
+  .attendee-companies .attendee-companies__list { gap: 4px; margin: 14px 0 4px; }
+  .attendee-companies .attendee-companies__list li { padding: 4px 6px; font-size: .8125rem; }
+}
 .attendee-companies h3.display { margin: 0; font-size: clamp(1.5rem, 3vw, 2.25rem); }
 .attendee-companies p { margin: 6px 0 0; color: var(--text-muted); font-size: .8125rem; }
 .attendee-companies__list {
@@ -2225,15 +2229,15 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 .supporter--joplin img { height: 28px; }
 
 @media (min-width: 900px) {
-  .supporters {
-    flex-wrap: nowrap;
-    gap: clamp(20px, 2.6vw, 38px);
-  }
+  .supporters { gap: 24px; }
   .supporter { min-width: 0; max-width: 120px; }
   .supporter img { max-width: 100%; height: auto; max-height: 34px; }
   .supporter--lg img { max-height: 46px; }
   .supporter--joplin img { max-height: 28px; }
 }
+
+.supporter--post { max-width: 100%; }
+.supporter--post img { width: min(164px, 100%); height: auto; }
 
 /* Empty slots keep their footprint without competing with confirmed sponsors. */
 .sponsor-slot.notch-box { --fill: var(--bg); --stroke: rgba(255, 255, 255, .06); }
@@ -2885,7 +2889,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   }
   .speaker-filters::-webkit-scrollbar { display: none; }
   .speaker-filter { flex: 0 0 auto; min-height: 44px; }
-  .speakers-grid--past { --past-column-gap: 14px; }
+  .speakers-grid--past { --past-column-gap: 8px; }
   .speakers-grid--past .speaker__trigger::after { display: none; }
 
   .sessions { margin-top: 34px; gap: 16px; }
