@@ -1292,6 +1292,7 @@
                 });
               }, { once: true });
               document.addEventListener('DOMContentLoaded', () => {
+                shuffle(document.querySelector('.organizers > ul'), 1);
                 shuffle(document.querySelector('.sponsor-grid--silver'));
                 // Keep Designer Duo in the first slot.
                 shuffle(document.querySelector('[aria-labelledby="sponsor-supporters-tier"]'), 1);
@@ -1468,6 +1469,130 @@
         </div>
       </div>
     </section>
+
+    <section class="team-band" id="team" aria-labelledby="team-title">
+      <canvas class="team-band__dots" aria-hidden="true"></canvas>
+      <div class="shell organizers">
+        <header class="organizers__head">
+          <h2 id="team-title">Meet the <span>team.</span></h2>
+          <p>Web Weekend Kathmandu</p>
+        </header>
+        <ul>
+          <li style="--accent: var(--lime)">
+            <a class="organizers__portrait" href="https://www.instagram.com/designerduo_studio/" target="_blank" rel="noopener noreferrer" aria-label="Subash Dharel on Instagram"><img class="notch" src="assets/img/teams/subash-dharel.webp" alt="" width="104" height="104" loading="lazy"></a>
+            <span>Subash Dharel</span>
+          </li>
+          <li style="--accent: var(--lime)">
+            <a class="organizers__portrait" href="https://www.instagram.com/nashtalkstech/" target="_blank" rel="noopener noreferrer" aria-label="Avinash on Instagram"><img class="notch" src="assets/img/teams/avinash.webp" alt="" width="104" height="104" loading="lazy"></a>
+            <span>Avinash</span>
+          </li>
+          <li style="--accent: var(--cyan)">
+            <a class="organizers__portrait" href="https://www.instagram.com/baibhavbista5/" target="_blank" rel="noopener noreferrer" aria-label="Baibhav Bista on Instagram"><img class="notch" src="assets/img/teams/baibhav-bista-512.webp" alt="" width="104" height="104" loading="lazy"></a>
+            <span>Baibhav Bista</span>
+          </li>
+          <li style="--accent: var(--pink)">
+            <a class="organizers__portrait" href="https://www.instagram.com/designerduo_studio/" target="_blank" rel="noopener noreferrer" aria-label="Ishu Subedi on Instagram"><img class="notch" src="assets/img/teams/ishu-subedi.webp" alt="" width="104" height="104" loading="lazy"></a>
+            <span>Ishu Subedi</span>
+          </li>
+          <li style="--accent: var(--violet-2)">
+            <a class="organizers__portrait" href="https://www.mjt.com.np/" target="_blank" rel="noopener noreferrer" aria-label="Manish Jung Thapa on mjt.com.np"><img class="notch" src="assets/img/teams/manish-jung-thapa-512.webp" alt="" width="104" height="104" loading="lazy"></a>
+            <span>Manish Jung Thapa</span>
+          </li>
+          <li style="--accent: var(--cyan)">
+            <a class="organizers__portrait" href="https://www.instagram.com/sakaruk/" target="_blank" rel="noopener noreferrer" aria-label="Sakar Khatiwada on Instagram"><img class="notch" src="assets/img/teams/sakar-khatiwada-512.webp" alt="" width="104" height="104" loading="lazy"></a>
+            <span>Sakar Khatiwada</span>
+          </li>
+          <li style="--accent: var(--orange)">
+            <a class="organizers__portrait" href="https://www.instagram.com/karu.ya.nakaru/" target="_blank" rel="noopener noreferrer" aria-label="Karuna on Instagram"><img class="notch" src="assets/img/teams/karuna-512.webp" alt="" width="104" height="104" loading="lazy"></a>
+            <span>Karuna</span>
+          </li>
+          <li style="--accent: var(--blue)">
+            <a class="organizers__portrait" href="https://www.instagram.com/_mishra_kaushal/" target="_blank" rel="noopener noreferrer" aria-label="Kaushal Kishor Mishra on Instagram"><img class="notch" src="assets/img/teams/kaushal-kishor-mishra-512.webp" alt="" width="104" height="104" loading="lazy"></a>
+            <span>Kaushal Kishor Mishra</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const band = document.getElementById('team');
+        const canvas = band.querySelector('canvas');
+        const ctx = canvas.getContext('2d');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        let dots = [], frame, lastTime;
+        const step = 10;
+
+        function draw(time) {
+          const dt = Math.max(0, Math.min((time - lastTime) / 1000, 1 / 60));
+          lastTime = time;
+          let moving = false;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.beginPath();
+          for (const dot of dots) {
+            if (dot.active) {
+              // Each dot has its own damped spring back to its grid position.
+              dot.vx -= (dot.ox * 260 + 17 * dot.vx) * dt;
+              dot.vy -= (dot.oy * 260 + 17 * dot.vy) * dt;
+              dot.ox += dot.vx * dt;
+              dot.oy += dot.vy * dt;
+              if (Math.abs(dot.ox) + Math.abs(dot.oy) < .03 &&
+                  Math.abs(dot.vx) + Math.abs(dot.vy) < .5) {
+                dot.ox = dot.oy = dot.vx = dot.vy = 0;
+                dot.active = false;
+              } else moving = true;
+            }
+            const x = dot.x + dot.ox, y = dot.y + dot.oy;
+            ctx.moveTo(x + 1.25, y);
+            ctx.arc(x, y, 1.25, 0, 2 * Math.PI);
+          }
+          ctx.fill();
+          frame = moving ? requestAnimationFrame(draw) : 0;
+        }
+
+        function reset() {
+          cancelAnimationFrame(frame);
+          const scale = Math.min(devicePixelRatio, 2);
+          const { clientWidth: w, clientHeight: h } = canvas;
+          canvas.width = w * scale;
+          canvas.height = h * scale;
+          ctx.scale(scale, scale);
+          ctx.fillStyle = '#999';
+          dots = [];
+          for (let y = h - step / 2; y > 0; y -= step) {
+            for (let x = (w % step + step) / 2; x < w; x += step) {
+              dots.push({ x, y, ox: 0, oy: 0, vx: 0, vy: 0 });
+            }
+          }
+          lastTime = performance.now();
+          draw(lastTime);
+        }
+        function nudge(event) {
+          if (reduced.matches) return;
+          const rect = canvas.getBoundingClientRect();
+          const x = event.clientX - rect.left, y = event.clientY - rect.top;
+          const radius = event.type === 'pointerdown' ? 96 : 62;
+          for (const dot of dots) {
+            const dx = dot.x - x, dy = dot.y - y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 >= radius * radius) continue;
+            const distance = Math.sqrt(d2);
+            const push = 390 * (1 - distance / radius) ** 2 / Math.max(distance, 1);
+            dot.vx = dx * push;
+            dot.vy = dy * push;
+            dot.active = true;
+          }
+          if (!frame) {
+            lastTime = performance.now();
+            frame = requestAnimationFrame(draw);
+          }
+        }
+        new ResizeObserver(reset).observe(band);
+        reduced.addEventListener('change', reset);
+        band.addEventListener('pointermove', nudge);
+        band.addEventListener('pointerdown', nudge);
+      })();
+    </script>
 
     <!-- ============================== NEWSLETTER ============================== -->
     <section class="section" id="updates">
