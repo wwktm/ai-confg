@@ -1,0 +1,29 @@
+{
+  "name": "ai-conf-asia-questions",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "build": {
+    "command": "node build.mjs"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ai-conf-questions-2027",
+      "database_id": "REPLACE_WITH_D1_ID"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LIMIT",
+      "namespace_id": "2027",
+      "simple": {
+        "limit": 60,
+        "period": 60
+      }
+    }
+  ]
+}

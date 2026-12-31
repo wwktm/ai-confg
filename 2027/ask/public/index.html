@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask a speaker · AI Conf Asia 2027</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+<header><a href="https://aiconf.asia/2027/"><img src="/logo.svg" alt="AI Conf Asia" width="164"></a><span>09 JAN 2027</span></header>
+<p class="tag">Audience Q&A</p><h1>Ask a speaker.</h1>
+<p>Send your question ahead of time or during the session. Approved questions appear publicly and may be read aloud.</p>
+<form>
+<label for="speaker">Who’s it for?</label>
+<select id="speaker" required><option value="">Choose a speaker or the panel</option></select>
+<section hidden id="session"><img alt="" width="74"><div><small></small><strong></strong></div></section>
+<label for="question">Your question <output>0 / 400</output></label>
+<textarea id="question" rows="4" required maxlength="400" placeholder="What would you like to know?"></textarea>
+<p class="hint">No name or email needed. Please leave out personal details.</p>
+<button disabled>Send question →</button>
+</form>
+<p role="status"></p>
+<button id="again" hidden>Ask another question</button>
+<h2>Audience questions</h2>
+<p>Vote for questions you’d like the moderator to ask. Tap again to undo your vote.</p>
+<select id="board" aria-label="Filter audience questions"><option value="">All speakers</option></select>
+<p id="notice" role="alert"></p><p id="empty"></p><div id="feed"></div>
+</main><script type="module" src="/ask.js"></script></html>

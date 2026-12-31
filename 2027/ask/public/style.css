@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@700&family=Silkscreen&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#04060d;color:#f7f9ff;font:16px/1.5 Inter,sans-serif;color-scheme:dark}
+main{max-width:640px;margin:auto;padding:24px 20px 60px}
+header,section,article>div{display:flex;align-items:center;gap:16px}
+header,article>div{justify-content:space-between}
+header{margin-bottom:clamp(30px,6vh,68px)}
+header span,.tag,small{font:14px Silkscreen,monospace;color:#2ee8d5}
+header span{color:#c9f24d}
+h1{font:700 clamp(32px,7vw,52px)/1.14 Poppins,sans-serif;letter-spacing:-.04em;margin:8px 0}
+p{color:#b9c3d6;margin:8px 0 18px}
+label{display:block;font-weight:600;margin:24px 0 8px}
+select,textarea,input,button{width:100%;font:inherit;border-radius:10px;border:1px solid #394155;padding:14px;background:#101522;color:inherit}
+button{cursor:pointer;background:#c9f24d;font-weight:600;color:#04060d;border:0}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:2px solid #2ee8d5;outline-offset:3px}
+textarea{resize:vertical;display:block}
+.hint,output{font-size:14px;color:#a4afc5;font-weight:400}
+output{float:right}
+section{margin:18px 0}
+strong{display:block;line-height:1.4}
+[hidden]{display:none!important}
+article{border-top:1px solid #394155;padding:18px 0;overflow-wrap:anywhere}
+article button{width:auto;padding:8px 12px}
+article p{color:white;font-size:20px;white-space:pre-wrap}
+#login,#filters{display:grid;gap:12px}
+a{color:#c9f24d}
+@media(max-width:380px){header img{width:130px}header span{font-size:12px}}
+h2{margin:48px 0 0;font:700 26px Poppins,sans-serif}
+.votes,.actions{justify-content:flex-start;gap:12px}
+.votes button,.actions button+button{background:#101522;color:white;border:1px solid #394155}
+.votes button{font-size:21px;width:48px;height:46px;line-height:1}
+.votes b{min-width:24px;text-align:center}
+.votes button[aria-pressed=true]{background:#c9f24d;color:#04060d}
+.votes button:last-child[aria-pressed=true]{background:#2ee8d5}
