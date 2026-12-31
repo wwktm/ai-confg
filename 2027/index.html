@@ -91,7 +91,7 @@
           {
             "@type": "Question",
             "name": "When and where is it happening?",
-            "acceptedAnswer": { "@type": "Answer", "text": "January 8–10, 2027 at The Soaltee Kathmandu, Autograph Collection, in Kathmandu, Nepal. Jan 8 is a dinner for speakers, sponsors, organizers and Micro Sponsor ticket holders; Jan 9 is the conference; and Jan 10 is the limited-capacity community hike." }
+            "acceptedAnswer": { "@type": "Answer", "text": "January 8–10, 2027 at The Soaltee Kathmandu, Autograph Collection, in Kathmandu, Nepal. Jan 8 is a dinner for speakers, sponsors, organizers and Micro Sponsor ticket holders; Jan 9 is the conference; and the Jan 10 community hike has 200 spots, first come, first served." }
           },
           {
             "@type": "Question",
@@ -101,7 +101,7 @@
           {
             "@type": "Question",
             "name": "How much are tickets?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Regular tickets are NPR 6,000 until January 1, then NPR 7,500, and are billed in the buyer's name. Micro Sponsor tickets are NPR 15,000. International payment options are available after registration." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Regular tickets are NPR 6,000 through January 1, then NPR 7,500, and are billed in the buyer's name. Micro Sponsor tickets are NPR 15,000. International payment options are available after registration." }
           },
           {
             "@type": "Question",
@@ -160,7 +160,7 @@
 
       <div class="nav__actions">
         <a class="btn btn--green btn--sm" href="#tickets">
-          <span class="btn__text">Get Ticket</span>
+          <span class="btn__text">Get Tickets</span>
           <span class="btn__tab" aria-hidden="true"><svg class="px-icon" viewBox="0 0 7 9"><use href="#px-arrow"/></svg></span>
         </a>
         <button type="button"
@@ -213,13 +213,59 @@
         </div>
 
         <div class="hero__aside">
-          <p class="hero__kicker">AI Conf Asia 2027</p>
+          <a class="hero__countdown" href="#agenda">
+            <span class="hero__kicker">Doors open · <time datetime="2027-01-09T08:30:00+05:45">Jan 9, 8:30 AM NPT</time></span>
+            <span id="conference-clock" role="timer">January 9 at 8:30 AM NPT</span>
+          </a>
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+              const clock = document.getElementById('conference-clock');
+              const start = Date.parse(clock.previousElementSibling.querySelector('time').dateTime);
+              const end = Date.parse('2027-01-10T00:00:00+05:45');
+              const digits = ['Days', 'Hours', 'Min', 'Sec'].map(unit => {
+                const group = document.createElement('span');
+                const number = document.createElement('b');
+                group.append(number, unit);
+                return number;
+              });
+              clock.replaceChildren(...digits.map(number => number.parentElement));
+              const day = Date.parse('2027-01-09T00:00:00+05:45');
+              const actions = document.querySelectorAll('.hero__actions .btn, .nav__actions .btn[href="#tickets"]');
+              let showingSchedule = false;
+              function tick() {
+                const now = Date.now();
+                if (now >= day && (!showingSchedule || now >= end)) {
+                  const highlights = now >= end && document.getElementById('highlights');
+                  actions.forEach(action => {
+                    action.href = highlights ? '#highlights' : '#agenda';
+                    action.querySelector('.btn__text').textContent = highlights ? 'View Highlights' : 'View Schedule';
+                  });
+                  showingSchedule = true;
+                }
+                const seconds = Math.ceil((start - now) / 1000);
+                if (seconds <= 0) {
+                  clock.previousElementSibling.textContent = 'AI Conf Asia 2027';
+                  clock.textContent = now < end ? 'Conference today' : 'Conference · Jan 9, 2027';
+                  if (now < end) setTimeout(tick, end - now);
+                  return;
+                }
+                const parts = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+                  Math.floor(seconds / 60) % 60, seconds % 60];
+                parts.forEach((n, i) => {
+                  const value = String(n).padStart(2, '0');
+                  if (digits[i].textContent !== value) digits[i].textContent = value;
+                });
+                setTimeout(tick, 1000);
+              }
+              tick();
+            });
+          </script>
           <p class="hero__tagline">
             Ideas, craft and community for people building what&rsquo;s next in&nbsp;AI.
           </p>
           <div class="hero__actions">
             <a class="btn btn--violet" href="#tickets">
-              <span class="btn__text">Attend AI Conf Asia</span>
+              <span class="btn__text">Get Tickets</span>
               <span class="btn__tab" aria-hidden="true"><svg class="px-icon" viewBox="0 0 7 9"><use href="#px-arrow"/></svg></span>
             </a>
           </div>
@@ -277,7 +323,7 @@
             with innovators shaping the future of Artificial Intelligence globally.
           </p>
           <a class="btn btn--green" href="#tickets">
-            <span class="btn__text">Get Ticket</span>
+            <span class="btn__text">Get Tickets</span>
             <span class="btn__tab" aria-hidden="true"><svg class="px-icon" viewBox="0 0 7 9"><use href="#px-arrow"/></svg></span>
           </a>
         </div>
@@ -926,7 +972,7 @@
             <div class="day-card__content">
               <div class="day-card__topline"><span>01</span><span>COMMUNITY</span></div>
               <h3>Community<br>Dinner</h3>
-              <p>An evening with speakers, sponsors, organizers and Micro Sponsor ticket holders before the main conference day.</p>
+              <p><strong>Invited guests and Micro Sponsor ticket holders only.</strong> Join speakers, sponsors and organizers for dinner.</p>
               <ul>
                 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Meet the people behind the event</li>
                 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Introductions before the main day</li>
@@ -945,7 +991,7 @@
             <div class="day-card__content">
               <div class="day-card__topline"><span>02</span><span>MAIN EVENT</span></div>
               <h3>Talks &amp;<br>Keynotes</h3>
-              <p>Builders from across Asia and beyond share how they build, ship and scale with AI, from research to production.</p>
+              <p><strong>Included with every ticket.</strong> Builders from across Asia and beyond share how they take AI from research to production.</p>
               <ul>
                 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Doors open 8:30 AM</li>
                 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Talks start around 9:15 AM</li>
@@ -965,9 +1011,9 @@
             <div class="day-card__content">
               <div class="day-card__topline"><span>03</span><span>OUTDOORS</span></div>
               <h3>Community<br>Hike</h3>
-              <p>We take the conference outside for fresh air, Himalayan views and the conversations that continue after the stage.</p>
+              <p><strong>200 spots, first come, first served.</strong> We’ll confirm spots at the conference on January 9. A ticket alone doesn’t reserve a spot.</p>
               <ul>
-                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Limited places, confirmed event day</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Express interest when booking your ticket</li>
                 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>Attendees, speakers and organizers</li>
                 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>A wwktm tradition since 2018</li>
               </ul>
@@ -1010,12 +1056,12 @@
       <div class="shell">
         <div class="section-head">
           <h2 class="display">Choose Your<br>Way In</h2>
-          <p class="lede">Every ticket includes admission to the January 9 conference. You can express interest in the January 10 community hike, but spots are limited and confirmed on the day of the event. Regular tickets go up to NPR 7,500 after January 1.</p>
+          <p class="lede">Every ticket includes admission to the January 9 conference. The January 10 community hike has 200 spots, first come, first served. We’ll confirm spots on January 9. Regular tickets go up to NPR 7,500 after January 1.</p>
         </div>
 
         <div class="tickets__grid" id="tickets">
           <article class="ticket notch-box ticket--featured">
-            <p class="ticket__eyebrow">On sale until January 1</p>
+            <p class="ticket__eyebrow">On sale through January 1</p>
             <p class="ticket__name">Regular Ticket</p>
             <p class="ticket__price">NPR 6,000</p>
             <p class="ticket__international">USD 75 for international payments<span class="ticket__deadline">Goes up to NPR 7,500 after January 1</span></p>
@@ -1035,7 +1081,7 @@
             <p class="ticket__eyebrow">From January 2</p>
             <p class="ticket__name">Late Bird Ticket</p>
             <p class="ticket__price">NPR 7,500</p>
-            <p class="ticket__international">Available after January 1</p>
+            <p class="ticket__international">Available from January 2</p>
             <p class="ticket__includes">Includes</p>
             <ul class="ticket__list">
               <li><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.3 3.7 7.4 8 8-4.3.6-7.4 3.7-8 8-.6-4.3-3.7-7.4-8-8 4.3-.6 7.4-3.7 8-8Z"/></svg>January 9 conference admission</li>
@@ -1043,7 +1089,7 @@
               <li><svg class="spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.6 4.3 3.7 7.4 8 8-4.3.6-7.4 3.7-8 8-.6-4.3-3.7-7.4-8-8 4.3-.6 7.4-3.7 8-8Z"/></svg>Billed in the buyer&rsquo;s name</li>
             </ul>
             <span class="btn btn--block ticket__unavailable">
-              <span class="btn__text">Available after January 1</span>
+              <span class="btn__text">Available from January 2</span>
             </span>
           </article>
 
@@ -1071,6 +1117,7 @@
         <section id="attending" class="attendee-companies" aria-labelledby="attendee-companies-title">
           <h3 class="display" id="attendee-companies-title">Who&rsquo;s Attending?</h3>
           <ul class="attendee-companies__list" role="list" aria-label="Companies represented at AI Conf Asia 2027">
+            <li class="notch-box">Abacus Insights</li>
             <li class="notch-box">Amnaya Tech &amp; Research</li>
             <li class="notch-box">Amnil Technologies</li>
             <li class="notch-box">Arbyte Solutions</li>
@@ -1121,6 +1168,7 @@
             <li class="notch-box">Joplin</li>
             <li class="notch-box">Jsper</li>
             <li class="notch-box">Kathmandu University</li>
+            <li class="notch-box">KMG</li>
             <li class="notch-box">Lalitpur Engineering College</li>
             <li class="notch-box">Licel</li>
             <li class="notch-box">Maitiri Services</li>
@@ -1281,10 +1329,22 @@
           <a class="supporter supporter--white supporter--joplin" href="https://joplinapp.org/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/joplin.svg" alt="Joplin" width="92" height="30" loading="lazy"></a>
         </div>
 
-        <h3 class="sponsor-tier" id="media-partners-tier">Media Partners</h3>
-        <div class="supporters" role="group" aria-labelledby="media-partners-tier">
-          <a class="supporter" href="https://ekantipur.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/kantipur.svg" alt="Kantipur" width="365" height="114" loading="lazy"></a>
-          <a class="supporter supporter--post" href="https://kathmandupost.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/kathmandupost.svg" alt="The Kathmandu Post" width="365" height="51" loading="lazy"></a>
+        <div class="partner-row">
+          <div>
+            <h3 class="sponsor-tier" id="hike-partner-tier">Hike Partner</h3>
+            <div class="supporters" role="group" aria-labelledby="hike-partner-tier">
+              <a href="https://wellspacehq.com/" target="_blank" rel="noopener noreferrer">
+                <img src="assets/sponsors/wellspace.svg" alt="Wellspace" width="96" height="54" loading="lazy">
+              </a>
+            </div>
+          </div>
+          <div>
+            <h3 class="sponsor-tier" id="media-partners-tier">Media Partners</h3>
+            <div class="supporters" role="group" aria-labelledby="media-partners-tier">
+              <a class="supporter" href="https://ekantipur.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/kantipur.svg" alt="Kantipur" width="365" height="114" loading="lazy"></a>
+              <a class="supporter supporter--post" href="https://kathmandupost.com/" target="_blank" rel="noopener noreferrer"><img src="assets/sponsors/kathmandupost.svg" alt="The Kathmandu Post" width="365" height="51" loading="lazy"></a>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -1326,7 +1386,7 @@
               January 8–10, 2027 at The Soaltee Kathmandu, Autograph Collection, in Kathmandu,
               Nepal. Jan 8 is a dinner for speakers, sponsors,
               organizers and Micro Sponsor ticket holders. Jan 9 is the main conference, and
-              Jan 10 is the limited-capacity community hike.
+              The Jan 10 community hike has 200 spots, first come, first served. We’ll confirm spots on Jan 9.
             </div>
           </details>
 
@@ -1346,7 +1406,7 @@
               <span class="faq__sign" aria-hidden="true"></span>
             </summary>
             <div class="faq__a">
-              Regular tickets are NPR 6,000 until January 1,
+              Regular tickets are NPR 6,000 through January 1,
               then NPR 7,500, and are billed in the buyer&rsquo;s name. Micro Sponsor
               tickets are NPR 15,000. International prices are
               USD 75 for Regular and USD 165 for Micro Sponsor.

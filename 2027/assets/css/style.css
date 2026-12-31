@@ -758,13 +758,43 @@ main > .intro-band > .shell { position: relative; z-index: 1; }
   padding: 1.4rem 0 .8rem;
 }
 .hero__kicker {
-  margin-bottom: .8rem;
+  margin-bottom: 8px;
   font-size: .72rem;
+  line-height: 1.4;
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: .095em;
   text-transform: uppercase;
   color: rgba(255,255,255,.62);
 }
+.hero__countdown {
+  display: grid;
+  margin-bottom: 24px;
+  width: min(100%, 18rem);
+}
+.hero__countdown time { color: var(--lime); white-space: nowrap; }
+#conference-clock {
+  display: flex;
+  justify-content: space-between;
+  font: 500 1rem/1.2 var(--display);
+  color: var(--lime);
+}
+#conference-clock > span {
+  flex: 0 0 19%;
+  text-align: center;
+  font: 600 .625rem/1.2 var(--display);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.68);
+}
+#conference-clock b {
+  display: block;
+  margin-bottom: 5px;
+  font: 400 clamp(1.375rem, 2vw, 1.875rem)/1 var(--pixel);
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+  color: white;
+}
+#conference-clock > span:first-child b { color: var(--lime); }
 .hero__tagline {
   font-family: var(--display);
   font-size: clamp(1rem, 1.45vw, 1.25rem);
@@ -1800,6 +1830,12 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   color: var(--text-muted);
   line-height: 1.65;
 }
+.day-card__content > p strong {
+  display: block;
+  margin-bottom: .4rem;
+  color: #fff;
+  line-height: 1.35;
+}
 .day-card__content ul {
   display: flex;
   flex-wrap: wrap;
@@ -2281,6 +2317,16 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   text-transform: uppercase;
 }
 .sponsor-tier--silver { color: #c7d1df; font-size: .75rem; }
+.partner-row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(48px, 8vw, 112px);
+}
+.partner-row { margin-top: clamp(48px, 6vw, 72px); row-gap: 36px; }
+.partner-row .sponsor-tier { margin-top: 0; }
+.partner-row .supporters { margin-top: 24px; min-height: 54px; }
+.partner-row img { display: block; }
+
 /* supporters: bare logos in a row, no boxes */
 .supporters {
   display: flex;
@@ -2316,6 +2362,30 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   .supporter--joplin img { max-height: 28px; }
 }
 
+/* Keep supporter columns aligned regardless of logo order or aspect ratio. */
+#sponsor-supporters-tier + .supporters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 108px), 1fr));
+  gap: 24px clamp(16px, 4vw, 48px);
+  margin-top: 24px;
+  justify-items: center;
+}
+#sponsor-supporters-tier + .supporters .supporter {
+  width: 100%;
+  max-width: 120px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+#sponsor-supporters-tier + .supporters img {
+  max-width: 100%;
+  max-height: 34px;
+  object-fit: contain;
+}
+#sponsor-supporters-tier + .supporters .supporter--lg img { max-height: 40px; }
+#sponsor-supporters-tier + .supporters .supporter--joplin img { max-height: 28px; }
 .supporter--post { max-width: 100%; }
 .supporter--post img { width: min(164px, 100%); height: auto; }
 
