@@ -1743,6 +1743,36 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 /* --------------------------------------------------------------------------
    11C. SCHEDULE
    -------------------------------------------------------------------------- */
+.schedule .shell {
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.schedule h2 { margin-block: 1rem; }
+.schedule p { max-width: 42ch; line-height: 1.6; }
+.schedule p + p { margin-top: .75rem; color: var(--text-muted); }
+
+.schedule__slots { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.schedule__slots li {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: .5rem 1rem;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.schedule__slots span { color: var(--cyan); font-variant-numeric: tabular-nums; }
+
+@media (min-width: 960px) {
+  .schedule .shell { grid-template-columns: 2fr 3fr; align-items: center; }
+  .schedule__slots { font-size: clamp(1rem, 1.3vw, 1.2rem); }
+}
+
+@media (max-width: 520px) {
+  .schedule__slots li { grid-template-columns: 1fr; }
+}
+
 .itinerary { background: var(--bg-raise); }
 .itinerary__head {
   display: grid;
