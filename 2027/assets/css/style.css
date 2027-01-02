@@ -1998,7 +1998,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 }
 
 @media (min-width: 760px) { .tickets__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1120px) { .tickets__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1120px) { .tickets__grid:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* White ticket card with violet border + notched corners */
 .ticket {
@@ -2093,7 +2093,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
 }
 .ticket__list .spark { color: var(--violet); }
 .ticket .btn { margin-top: 1.9rem; }
-.ticket__unavailable { display: flex; justify-content: center; background: #ddd9e5; color: #777080; cursor: not-allowed; }
+.ticket__unavailable { background: #ddd9e5; color: #5d566b; pointer-events: none; }
 
 
 .tickets__note {
@@ -2106,6 +2106,7 @@ body:has(.speaker-dialog[open]) { overflow:hidden; }
   text-align: center;
 }
 .tickets__note strong { color: var(--text); }
+.tickets__note a { text-decoration: underline; }
 
 .attendee-companies {
   scroll-margin-top: 80px;
